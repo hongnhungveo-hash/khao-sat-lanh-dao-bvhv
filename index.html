@@ -1370,9 +1370,9 @@
   <!-- MODAL MẬT KHẨU PHÂN QUYỀN -->
   <div class="modal-backdrop" id="modal-auth">
     <div class="modal-box" style="max-width:380px;">
-      <h3 id="auth-modal-title" style="font-size:1.1rem; font-weight:700; color:var(--hv-navy); margin-bottom:6px;">Khu Vực Tổ Kiểm Phiếu</h3>
+      <h3 id="auth-modal-title" style="font-size:1.1rem; font-weight:700; color:var(--hv-navy); margin-bottom:6px;">Khu Vực Ban Giám Đốc Xét Duyệt</h3>
       <p id="auth-modal-desc" style="font-size:0.84rem; color:var(--hv-text-sub); margin-bottom:14px;">
-        Nhập mật khẩu Phòng KHTH / Tổ Kiểm phiếu để xem bảng tổng hợp và in biên bản (mặc định: <strong>hungvuong</strong>).
+        Vui lòng nhập mật khẩu bảo mật cấp Ban Giám đốc / Admin để truy cập.
       </p>
       <input type="password" id="inp-admin-pin" placeholder="Nhập mật khẩu..." style="margin-bottom:12px; text-align:center;" onkeydown="if(event.key==='Enter') confirmAdminAuth()" />
       <div style="display:flex; gap:8px;">
@@ -1578,7 +1578,7 @@
       if (tabName === 'bgd' && !isBgdUnlocked) {
         pendingTab = 'bgd';
         document.getElementById('auth-modal-title').textContent = 'Khu Vực Ban Giám Đốc Xét Duyệt';
-        document.getElementById('auth-modal-desc').innerHTML = 'Nhập mật khẩu bảo mật cấp Ban Giám đốc / Admin (mặc định: <strong>bgd2026</strong>).';
+        document.getElementById('auth-modal-desc').textContent = 'Vui lòng nhập mật khẩu bảo mật cấp Ban Giám đốc / Admin để truy cập.';
         document.getElementById('inp-admin-pin').value = '';
         document.getElementById('modal-auth').classList.add('open');
         setTimeout(() => document.getElementById('inp-admin-pin').focus(), 100);
@@ -1613,7 +1613,7 @@
           pendingTab = null;
           switchTab(target);
         } else {
-          showToast("Mật khẩu Ban Giám đốc chưa đúng (mặc định: bgd2026).");
+          showToast("Mật khẩu không chính xác. Vui lòng thử lại.");
         }
         return;
       }
@@ -1621,14 +1621,14 @@
         isAdminUnlocked = true;
         if (BGD_PINS.includes(pin)) { isBgdUnlocked = true; activeBgdPin = pin; }
         closeModal('modal-auth');
-        showToast("Đã mở khóa khu vực Tổ Kiểm Phiếu.");
+        showToast("Đã mở khóa thành công.");
         if (pendingTab) {
           const target = pendingTab;
           pendingTab = null;
           switchTab(target);
         }
       } else {
-        showToast("Mật khẩu chưa đúng (mặc định: hungvuong).");
+        showToast("Mật khẩu không chính xác. Vui lòng thử lại.");
       }
     }
 
@@ -2195,7 +2195,7 @@
       try {
         if (!silent) showToast("Đang đồng bộ dữ liệu bảo mật Ban Giám đốc...");
         const sep = url.includes('?') ? '&' : '?';
-        const resp = await fetch(url + sep + 'mode=bgd&pin=' + encodeURIComponent(activeBgdPin || 'bgd2026'));
+        const resp = await fetch(url + sep + 'mode=bgd&pin=' + encodeURIComponent(activeBgdPin));
         const data = await resp.json();
         if (data && data.status === 'success') {
           if (data.departments && data.departments.length > 0) {
