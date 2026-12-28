@@ -1,0 +1,1268 @@
+[
+    {
+        "tenKhoa":  "Ban giám đốc",
+        "quanSo":  3,
+        "lanhDao":  [
+                        {
+                            "ma":  "00004",
+                            "hoTen":  "Đặng Thanh Hải",
+                            "khoa":  "Ban giám đốc",
+                            "chucVu":  "Giám đốc bệnh viện",
+                            "chucDanh":  "Bác sĩ CKII"
+                        },
+                        {
+                            "ma":  "01155",
+                            "hoTen":  "Nguyễn Trạch Dân",
+                            "khoa":  "Ban giám đốc",
+                            "chucVu":  "Phó giám đốc",
+                            "chucDanh":  "Thạc sĩ, Bác sĩ"
+                        },
+                        {
+                            "ma":  "00005",
+                            "hoTen":  "Nguyễn Văn Ngọc",
+                            "khoa":  "Ban giám đốc",
+                            "chucVu":  "Phó giám đốc",
+                            "chucDanh":  "Bác sĩ CKII"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Ban Kiểm soát",
+        "quanSo":  3,
+        "lanhDao":  [
+                        {
+                            "ma":  "00143",
+                            "hoTen":  "Nguyễn Minh Hòa",
+                            "khoa":  "Ban Kiểm soát",
+                            "chucVu":  "Trưởng Ban Kiểm Soát",
+                            "chucDanh":  "Kế toán đại học"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Chẩn Đoán Hình Ảnh",
+        "quanSo":  39,
+        "lanhDao":  [
+                        {
+                            "ma":  "00296",
+                            "hoTen":  "Nguyễn Thành Lâm",
+                            "khoa":  "Chẩn Đoán Hình Ảnh",
+                            "chucVu":  "Kỹ thuật viên trưởng",
+                            "chucDanh":  "Kỹ thuật viên Đại học"
+                        },
+                        {
+                            "ma":  "00102",
+                            "hoTen":  "Lê Đức Mạnh",
+                            "khoa":  "Chẩn Đoán Hình Ảnh",
+                            "chucVu":  "Kỹ thuật viên trưởng bộ phận",
+                            "chucDanh":  "Kỹ thuật viên Cao đẳng"
+                        },
+                        {
+                            "ma":  "00383",
+                            "hoTen":  "Nguyễn Hoài Nam",
+                            "khoa":  "Chẩn Đoán Hình Ảnh",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Bác sĩ CKI"
+                        },
+                        {
+                            "ma":  "00018",
+                            "hoTen":  "Trần Văn Kiên",
+                            "khoa":  "Chẩn Đoán Hình Ảnh",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Thạc sĩ, Bác sĩ"
+                        },
+                        {
+                            "ma":  "00225",
+                            "hoTen":  "Trương Minh Học",
+                            "khoa":  "Chẩn Đoán Hình Ảnh",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Bác sĩ Chẩn đoán hình ảnh cơ bản"
+                        },
+                        {
+                            "ma":  "00014",
+                            "hoTen":  "Ngô Văn Quý",
+                            "khoa":  "Chẩn Đoán Hình Ảnh",
+                            "chucVu":  "Trưởng khoa",
+                            "chucDanh":  "Bác sĩ CKI"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Chấn thương chỉnh hình - Ngoại thần kinh",
+        "quanSo":  30,
+        "lanhDao":  [
+                        {
+                            "ma":  "00192",
+                            "hoTen":  "Hà Huy Hùng",
+                            "khoa":  "Chấn thương chỉnh hình - Ngoại thần kinh",
+                            "chucVu":  "Điều dưỡng trưởng khoa",
+                            "chucDanh":  "Điều dưỡng trung cấp"
+                        },
+                        {
+                            "ma":  "00608",
+                            "hoTen":  "Bùi Mạnh Hiệp",
+                            "khoa":  "Chấn thương chỉnh hình - Ngoại thần kinh",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Bác sĩ Nội trú"
+                        },
+                        {
+                            "ma":  "00859",
+                            "hoTen":  "Sùng Seo Xướng",
+                            "khoa":  "Chấn thương chỉnh hình - Ngoại thần kinh",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Bác sĩ Nội trú"
+                        },
+                        {
+                            "ma":  "00062",
+                            "hoTen":  "Nguyễn Xuân Chiến",
+                            "khoa":  "Chấn thương chỉnh hình - Ngoại thần kinh",
+                            "chucVu":  "Trưởng khoa",
+                            "chucDanh":  "Bác sĩ CKI"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Da liễu - Thẩm mỹ",
+        "quanSo":  9,
+        "lanhDao":  [
+                        {
+                            "ma":  "00587",
+                            "hoTen":  "Hồ Thị Phương Thảo",
+                            "khoa":  "Da liễu - Thẩm mỹ",
+                            "chucVu":  "Điều dưỡng trưởng khoa",
+                            "chucDanh":  "Điều dưỡng Cao đẳng"
+                        },
+                        {
+                            "ma":  "00340",
+                            "hoTen":  "Trần Thị Ngoan",
+                            "khoa":  "Da liễu - Thẩm mỹ",
+                            "chucVu":  "Trưởng khoa",
+                            "chucDanh":  "Bác sĩ CKI"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Điều Dưỡng",
+        "quanSo":  3,
+        "lanhDao":  [
+                        {
+                            "ma":  "00206",
+                            "hoTen":  "Nguyễn Thị Hồng Tiệp",
+                            "khoa":  "Điều Dưỡng",
+                            "chucVu":  "Chủ tịch Công đoàn",
+                            "chucDanh":  "Cử nhân công tác xã hội"
+                        },
+                        {
+                            "ma":  "00036",
+                            "hoTen":  "Trần Thị Minh Phương",
+                            "khoa":  "Điều Dưỡng",
+                            "chucVu":  "Điều dưỡng trưởng Bệnh viện",
+                            "chucDanh":  "Điều dưỡng Chuyên khoa 1"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Dinh Dưỡng",
+        "quanSo":  38,
+        "lanhDao":  [
+                        {
+                            "ma":  "00114",
+                            "hoTen":  "Nguyễn Thị Hà",
+                            "khoa":  "Dinh Dưỡng",
+                            "chucVu":  "Bếp phó",
+                            "chucDanh":  "Nhân viên cấp dưỡng"
+                        },
+                        {
+                            "ma":  "00574",
+                            "hoTen":  "Bùi Xuân Mạnh",
+                            "khoa":  "Dinh Dưỡng",
+                            "chucVu":  "Bếp trưởng",
+                            "chucDanh":  "Nhân viên cấp dưỡng"
+                        },
+                        {
+                            "ma":  "00827",
+                            "hoTen":  "Ban Văn Tuyền",
+                            "khoa":  "Dinh Dưỡng",
+                            "chucVu":  "Tổ trưởng",
+                            "chucDanh":  "Nhân viên cấp dưỡng"
+                        },
+                        {
+                            "ma":  "00585",
+                            "hoTen":  "Lê Văn Hởi",
+                            "khoa":  "Dinh Dưỡng",
+                            "chucVu":  "Tổ trưởng",
+                            "chucDanh":  "Nhân viên cấp dưỡng"
+                        },
+                        {
+                            "ma":  "00565",
+                            "hoTen":  "Phạm Thị Luyên",
+                            "khoa":  "Dinh Dưỡng",
+                            "chucVu":  "Tổ trưởng",
+                            "chucDanh":  "Nhân viên cấp dưỡng"
+                        },
+                        {
+                            "ma":  "00932",
+                            "hoTen":  "Lê Thị Luyến",
+                            "khoa":  "Dinh Dưỡng",
+                            "chucVu":  "Tổ trưởng Tổ chế biến",
+                            "chucDanh":  "Nhân viên cấp dưỡng"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Đội Lái Xe",
+        "quanSo":  15,
+        "lanhDao":  [
+                        {
+                            "ma":  "01104",
+                            "hoTen":  "Đặng Đức Đoàn",
+                            "khoa":  "Đội Lái Xe",
+                            "chucVu":  "Đội phó",
+                            "chucDanh":  "Cao đẳng kỹ thuật hóa học"
+                        },
+                        {
+                            "ma":  "00480",
+                            "hoTen":  "Nguyễn Duy Côn",
+                            "khoa":  "Đội Lái Xe",
+                            "chucVu":  "Đội phó",
+                            "chucDanh":  "Nhân viên lái xe"
+                        },
+                        {
+                            "ma":  "00717",
+                            "hoTen":  "Nguyễn Tư Duy",
+                            "khoa":  "Đội Lái Xe",
+                            "chucVu":  "Đội trưởng lái xe",
+                            "chucDanh":  "Nhân viên lái xe"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Dược",
+        "quanSo":  26,
+        "lanhDao":  [
+                        {
+                            "ma":  "00424",
+                            "hoTen":  "Tống Thanh Bình",
+                            "khoa":  "Dược",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Dược sĩ CKI"
+                        },
+                        {
+                            "ma":  "00407",
+                            "hoTen":  "Nguyễn Thị Hằng",
+                            "khoa":  "Dược",
+                            "chucVu":  "Tổ trưởng",
+                            "chucDanh":  "Thạc sĩ - Dược sĩ"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "HĐQT",
+        "quanSo":  3,
+        "lanhDao":  [
+                        {
+                            "ma":  "00001",
+                            "hoTen":  "Phạm Văn Học",
+                            "khoa":  "HĐQT",
+                            "chucVu":  "Chủ tịch HĐQT - TGĐ",
+                            "chucDanh":  "Luật sư"
+                        },
+                        {
+                            "ma":  "00002",
+                            "hoTen":  "Trần Liên Việt",
+                            "khoa":  "HĐQT",
+                            "chucVu":  "Thành viên HĐQT - Phó Tổng Giám đốc",
+                            "chucDanh":  "Thạc sĩ Luật"
+                        },
+                        {
+                            "ma":  "00003",
+                            "hoTen":  "Nguyễn Thọ Trường",
+                            "khoa":  "HĐQT",
+                            "chucVu":  "Thành viên Hội đồng quản trị",
+                            "chucDanh":  "Bác sĩ CKII"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Hồi Sức Cấp Cứu",
+        "quanSo":  89,
+        "lanhDao":  [
+                        {
+                            "ma":  "00050",
+                            "hoTen":  "Nguyễn Văn Dũng",
+                            "khoa":  "Hồi Sức Cấp Cứu",
+                            "chucVu":  "Điều dưỡng trưởng bộ phận",
+                            "chucDanh":  "Điều dưỡng Cao đẳng"
+                        },
+                        {
+                            "ma":  "00053",
+                            "hoTen":  "Phạm Hải Dương",
+                            "khoa":  "Hồi Sức Cấp Cứu",
+                            "chucVu":  "Điều dưỡng trưởng bộ phận",
+                            "chucDanh":  "Điều dưỡng Đại học"
+                        },
+                        {
+                            "ma":  "00221",
+                            "hoTen":  "Phạm Minh Phụng",
+                            "khoa":  "Hồi Sức Cấp Cứu",
+                            "chucVu":  "Điều dưỡng trưởng bộ phận",
+                            "chucDanh":  "Điều dưỡng Đại học"
+                        },
+                        {
+                            "ma":  "00130",
+                            "hoTen":  "Lương Minh Tuấn",
+                            "khoa":  "Hồi Sức Cấp Cứu",
+                            "chucVu":  "Phó giám đốc kiêm Trưởng khoa HSCC",
+                            "chucDanh":  "Bác sĩ CKI"
+                        },
+                        {
+                            "ma":  "00037",
+                            "hoTen":  "Hà Thanh Tùng",
+                            "khoa":  "Hồi Sức Cấp Cứu",
+                            "chucVu":  "Phó Giám đốc TTCC kiêm Điều dưỡng trưởng khoa",
+                            "chucDanh":  "Điều dưỡng Đại học"
+                        },
+                        {
+                            "ma":  "00123",
+                            "hoTen":  "Lương Thị Minh Huệ",
+                            "khoa":  "Hồi Sức Cấp Cứu",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Bác sĩ CKI"
+                        },
+                        {
+                            "ma":  "00193",
+                            "hoTen":  "Nguyễn Thị Lan Chi",
+                            "khoa":  "Hồi Sức Cấp Cứu",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Thạc sĩ, Bác sĩ"
+                        },
+                        {
+                            "ma":  "00009",
+                            "hoTen":  "Nguyễn Văn Dũng",
+                            "khoa":  "Hồi Sức Cấp Cứu",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Bác sĩ Đa khoa"
+                        },
+                        {
+                            "ma":  "00207",
+                            "hoTen":  "Phạm Quang Chiến",
+                            "khoa":  "Hồi Sức Cấp Cứu",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Bác sĩ CKI"
+                        },
+                        {
+                            "ma":  "00900",
+                            "hoTen":  "Phan Ánh Hồng",
+                            "khoa":  "Hồi Sức Cấp Cứu",
+                            "chucVu":  "Trưởng đơn vị",
+                            "chucDanh":  "Bác sĩ Đa khoa"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Hùng Vương Farm",
+        "quanSo":  32,
+        "lanhDao":  [
+                        {
+                            "ma":  "00621",
+                            "hoTen":  "Nguyễn Mạnh Lai",
+                            "khoa":  "Hùng Vương Farm",
+                            "chucVu":  "Giám đốc công ty",
+                            "chucDanh":  "Kỹ sư nông nghiệp"
+                        },
+                        {
+                            "ma":  "00606",
+                            "hoTen":  "Đỗ Thị Chà My",
+                            "khoa":  "Hùng Vương Farm",
+                            "chucVu":  "Kế toán trưởng công ty",
+                            "chucDanh":  "Kế toán đại học"
+                        },
+                        {
+                            "ma":  "00049",
+                            "hoTen":  "Ngô Văn Đăng",
+                            "khoa":  "Hùng Vương Farm",
+                            "chucVu":  "Phó giám đốc công ty",
+                            "chucDanh":  "Nhân viên trồng rau"
+                        },
+                        {
+                            "ma":  "01363",
+                            "hoTen":  "Nguyễn Quang Tùng",
+                            "khoa":  "Hùng Vương Farm",
+                            "chucVu":  "Tổ trưởng",
+                            "chucDanh":  "Kỹ sư lâm nghiệp"
+                        },
+                        {
+                            "ma":  "00519",
+                            "hoTen":  "Nguyễn Văn Du",
+                            "khoa":  "Hùng Vương Farm",
+                            "chucVu":  "Tổ trưởng",
+                            "chucDanh":  "Nhân viên trồng rau"
+                        },
+                        {
+                            "ma":  "01628",
+                            "hoTen":  "Hà Đình Quý",
+                            "khoa":  "Hùng Vương Farm",
+                            "chucVu":  "Tổ trưởng Tổ chăn nuôi",
+                            "chucDanh":  "Bác sĩ thú y"
+                        },
+                        {
+                            "ma":  "00840",
+                            "hoTen":  "Phùng Văn Hà",
+                            "khoa":  "Hùng Vương Farm",
+                            "chucVu":  "Tổ trưởng tổ sản xuất",
+                            "chucDanh":  "Nhân viên trồng rau"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Khám Bệnh",
+        "quanSo":  20,
+        "lanhDao":  [
+                        {
+                            "ma":  "00343",
+                            "hoTen":  "Trần Thị Thu Phương",
+                            "khoa":  "Khám Bệnh",
+                            "chucVu":  "Điều dưỡng trưởng khoa",
+                            "chucDanh":  "Điều dưỡng Đại học"
+                        },
+                        {
+                            "ma":  "00132",
+                            "hoTen":  "Lê Văn Hợi",
+                            "khoa":  "Khám Bệnh",
+                            "chucVu":  "Phó trưởng khoa",
+                            "chucDanh":  "Bác sĩ CK Nội Tim mạch"
+                        },
+                        {
+                            "ma":  "00279",
+                            "hoTen":  "Lương Hải Yến",
+                            "khoa":  "Khám Bệnh",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Bác sĩ CKI"
+                        },
+                        {
+                            "ma":  "00558",
+                            "hoTen":  "Trần Thị Thanh Hằng",
+                            "khoa":  "Khám Bệnh",
+                            "chucVu":  "Tổ trưởng Tổ phát triển thương mại KSK doanh nghiệp",
+                            "chucDanh":  "Dược sĩ Cao đẳng"
+                        },
+                        {
+                            "ma":  "00871",
+                            "hoTen":  "Trần Đức Quyền",
+                            "khoa":  "Khám Bệnh",
+                            "chucVu":  "Trưởng đơn vị",
+                            "chucDanh":  "Bác sĩ CKI"
+                        },
+                        {
+                            "ma":  "00243",
+                            "hoTen":  "Đỗ Thị Thu",
+                            "khoa":  "Khám Bệnh",
+                            "chucVu":  "Trưởng khoa",
+                            "chucDanh":  "Bác sĩ CKI"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Kiểm soát nhiễm khuẩn và PC bệnh tật",
+        "quanSo":  52,
+        "lanhDao":  [
+                        {
+                            "ma":  "00182",
+                            "hoTen":  "Nguyễn Thị Thanh Nhàn",
+                            "khoa":  "Kiểm soát nhiễm khuẩn và PC bệnh tật",
+                            "chucVu":  "Điều dưỡng trưởng khoa",
+                            "chucDanh":  "Điều dưỡng Đại học"
+                        },
+                        {
+                            "ma":  "00017",
+                            "hoTen":  "Nguyễn Văn Đoàn",
+                            "khoa":  "Kiểm soát nhiễm khuẩn và PC bệnh tật",
+                            "chucVu":  "Phó trưởng khoa",
+                            "chucDanh":  "Trung cấp điện"
+                        },
+                        {
+                            "ma":  "00883",
+                            "hoTen":  "Ngô Thị Mến",
+                            "khoa":  "Kiểm soát nhiễm khuẩn và PC bệnh tật",
+                            "chucVu":  "Tổ phó Tổ hộ lý",
+                            "chucDanh":  "Nhân viên hộ lý"
+                        },
+                        {
+                            "ma":  "00065",
+                            "hoTen":  "Nguyễn Văn Lịch",
+                            "khoa":  "Kiểm soát nhiễm khuẩn và PC bệnh tật",
+                            "chucVu":  "Tổ trưởng",
+                            "chucDanh":  "Nhân viên hộ lý"
+                        },
+                        {
+                            "ma":  "00465",
+                            "hoTen":  "Lâm Duy Khương",
+                            "khoa":  "Kiểm soát nhiễm khuẩn và PC bệnh tật",
+                            "chucVu":  "Trưởng khoa",
+                            "chucDanh":  "Thạc sĩ, Bác sĩ"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Kinh Doanh",
+        "quanSo":  42,
+        "lanhDao":  [
+                        {
+                            "ma":  "01044",
+                            "hoTen":  "Trần Thị Quỳnh Nga",
+                            "khoa":  "Kinh Doanh",
+                            "chucVu":  "Phó Trưởng Phòng",
+                            "chucDanh":  "Trung cấp sư phạm"
+                        },
+                        {
+                            "ma":  "00313",
+                            "hoTen":  "Chu Lệ Quyên",
+                            "khoa":  "Kinh Doanh",
+                            "chucVu":  "Tổ trưởng Tổ quản lý phòng yêu cầu",
+                            "chucDanh":  "Cử nhân Quốc tế học"
+                        },
+                        {
+                            "ma":  "00427",
+                            "hoTen":  "Nguyễn Vĩnh An",
+                            "khoa":  "Kinh Doanh",
+                            "chucVu":  "Tổ trưởng tổ truyền thông",
+                            "chucDanh":  "Cao đẳng Công nghệ truyền hình"
+                        },
+                        {
+                            "ma":  "00560",
+                            "hoTen":  "Đặng Trung Kiên",
+                            "khoa":  "Kinh Doanh",
+                            "chucVu":  "Trưởng phòng",
+                            "chucDanh":  "Kỹ thuật viên Đại học"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Kỹ Thuật - Hạ Tầng",
+        "quanSo":  27,
+        "lanhDao":  [
+                        {
+                            "ma":  "00241",
+                            "hoTen":  "Nguyễn Tuấn Anh",
+                            "khoa":  "Kỹ Thuật - Hạ Tầng",
+                            "chucVu":  "Phó Trưởng Phòng",
+                            "chucDanh":  "Cử nhân kỹ thuật y sinh"
+                        },
+                        {
+                            "ma":  "00258",
+                            "hoTen":  "Nguyễn Văn Hoan",
+                            "khoa":  "Kỹ Thuật - Hạ Tầng",
+                            "chucVu":  "Phó Trưởng Phòng",
+                            "chucDanh":  "Trung cấp điện"
+                        },
+                        {
+                            "ma":  "00555",
+                            "hoTen":  "Nguyễn Văn Hoàng",
+                            "khoa":  "Kỹ Thuật - Hạ Tầng",
+                            "chucVu":  "Tổ trưởng",
+                            "chucDanh":  "Nhân viên kỹ thuật"
+                        },
+                        {
+                            "ma":  "00220",
+                            "hoTen":  "Phùng Đức Hiếu",
+                            "khoa":  "Kỹ Thuật - Hạ Tầng",
+                            "chucVu":  "Tổ trưởng",
+                            "chucDanh":  "Kỹ sư xây dựng"
+                        },
+                        {
+                            "ma":  "00106",
+                            "hoTen":  "Nguyễn Xuân Tình",
+                            "khoa":  "Kỹ Thuật - Hạ Tầng",
+                            "chucVu":  "Trưởng phòng",
+                            "chucDanh":  "Kỹ sư CNĐT"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Liên Chuyên Khoa",
+        "quanSo":  48,
+        "lanhDao":  [
+                        {
+                            "ma":  "00020",
+                            "hoTen":  "Đàm Văn Hùng",
+                            "khoa":  "Liên Chuyên Khoa",
+                            "chucVu":  "Điều dưỡng trưởng khoa",
+                            "chucDanh":  "Điều dưỡng Đại học"
+                        },
+                        {
+                            "ma":  "00290",
+                            "hoTen":  "Nguyễn Văn Thắng",
+                            "khoa":  "Liên Chuyên Khoa",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Bác sĩ CKI"
+                        },
+                        {
+                            "ma":  "00222",
+                            "hoTen":  "Sùng Đức Long",
+                            "khoa":  "Liên Chuyên Khoa",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Bác sĩ Nội trú"
+                        },
+                        {
+                            "ma":  "00111",
+                            "hoTen":  "Hoàng Trung Đức",
+                            "khoa":  "Liên Chuyên Khoa",
+                            "chucVu":  "Trưởng khoa",
+                            "chucDanh":  "Bác sĩ CKI"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Ngoại Tổng Hợp",
+        "quanSo":  28,
+        "lanhDao":  [
+                        {
+                            "ma":  "00208",
+                            "hoTen":  "Trần Mạnh Giang",
+                            "khoa":  "Ngoại Tổng Hợp",
+                            "chucVu":  "Điều dưỡng trưởng khoa",
+                            "chucDanh":  "Điều dưỡng Đại học"
+                        },
+                        {
+                            "ma":  "00060",
+                            "hoTen":  "Lục Việt Tiệp",
+                            "khoa":  "Ngoại Tổng Hợp",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Thạc sĩ, Bác sĩ"
+                        },
+                        {
+                            "ma":  "00122",
+                            "hoTen":  "Phạm Văn Thái",
+                            "khoa":  "Ngoại Tổng Hợp",
+                            "chucVu":  "Trưởng khoa",
+                            "chucDanh":  "Bác sĩ CKI"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Nhi",
+        "quanSo":  70,
+        "lanhDao":  [
+                        {
+                            "ma":  "00142",
+                            "hoTen":  "Nguyễn Thị Hồng Chiêm",
+                            "khoa":  "Nhi",
+                            "chucVu":  "Điều dưỡng trưởng bộ phận",
+                            "chucDanh":  "Điều dưỡng Đại học"
+                        },
+                        {
+                            "ma":  "00074",
+                            "hoTen":  "Trần Thị Hồng",
+                            "khoa":  "Nhi",
+                            "chucVu":  "Điều dưỡng trưởng khoa kiêm Phó phòng Điều dưỡng",
+                            "chucDanh":  "Điều dưỡng Đại học"
+                        },
+                        {
+                            "ma":  "00743",
+                            "hoTen":  "Phạm Thị Ngân",
+                            "khoa":  "Nhi",
+                            "chucVu":  "Phó giám đốc trung tâm",
+                            "chucDanh":  "Bác sĩ Y học dự phòng"
+                        },
+                        {
+                            "ma":  "01102",
+                            "hoTen":  "Lục Chí Thắng",
+                            "khoa":  "Nhi",
+                            "chucVu":  "Phó trưởng khoa",
+                            "chucDanh":  "Bác sĩ Nội trú"
+                        },
+                        {
+                            "ma":  "00342",
+                            "hoTen":  "Triệu Thị Trang",
+                            "khoa":  "Nhi",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Bác sĩ CKI"
+                        },
+                        {
+                            "ma":  "00184",
+                            "hoTen":  "Trần Thị Cườm",
+                            "khoa":  "Nhi",
+                            "chucVu":  "Trưởng khoa",
+                            "chucDanh":  "Thạc sĩ, Bác sĩ"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Nội Tổng Hợp",
+        "quanSo":  50,
+        "lanhDao":  [
+                        {
+                            "ma":  "00461",
+                            "hoTen":  "Phạm Thế Hùng",
+                            "khoa":  "Nội Tổng Hợp",
+                            "chucVu":  "Điều dưỡng trưởng bộ phận",
+                            "chucDanh":  "Điều dưỡng Cao đẳng"
+                        },
+                        {
+                            "ma":  "00156",
+                            "hoTen":  "Vi Ngọc Tùng",
+                            "khoa":  "Nội Tổng Hợp",
+                            "chucVu":  "Điều dưỡng trưởng bộ phận",
+                            "chucDanh":  "Điều dưỡng Đại học"
+                        },
+                        {
+                            "ma":  "00136",
+                            "hoTen":  "Nguyễn Văn Dương",
+                            "khoa":  "Nội Tổng Hợp",
+                            "chucVu":  "Điều dưỡng trưởng khoa",
+                            "chucDanh":  "Điều dưỡng Đại học"
+                        },
+                        {
+                            "ma":  "00228",
+                            "hoTen":  "Hà Văn Tước",
+                            "khoa":  "Nội Tổng Hợp",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Bác sĩ Đa khoa"
+                        },
+                        {
+                            "ma":  "01146",
+                            "hoTen":  "Nguyễn Thành Công",
+                            "khoa":  "Nội Tổng Hợp",
+                            "chucVu":  "Trưởng đơn vị",
+                            "chucDanh":  "Bác sĩ Nội trú"
+                        },
+                        {
+                            "ma":  "00212",
+                            "hoTen":  "Lâm Ngọc Du",
+                            "khoa":  "Nội Tổng Hợp",
+                            "chucVu":  "Trưởng khoa",
+                            "chucDanh":  "Bác sĩ CKI"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Pháp chế",
+        "quanSo":  38,
+        "lanhDao":  [
+                        {
+                            "ma":  "00527",
+                            "hoTen":  "Nguyễn Văn Ngọc",
+                            "khoa":  "Pháp chế",
+                            "chucVu":  "Đội phó an ninh",
+                            "chucDanh":  "Nhân viên an ninh"
+                        },
+                        {
+                            "ma":  "01051",
+                            "hoTen":  "Phan Văn Tuấn",
+                            "khoa":  "Pháp chế",
+                            "chucVu":  "Đội trưởng",
+                            "chucDanh":  "Nhân viên an ninh"
+                        },
+                        {
+                            "ma":  "00236",
+                            "hoTen":  "Nguyễn Đức Nhưng",
+                            "khoa":  "Pháp chế",
+                            "chucVu":  "Trưởng phòng",
+                            "chucDanh":  "Luật sư"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Phòng Công Nghệ Thông Tin",
+        "quanSo":  8,
+        "lanhDao":  [
+                        {
+                            "ma":  "00268",
+                            "hoTen":  "Mai Trí Tuệ",
+                            "khoa":  "Phòng Công Nghệ Thông Tin",
+                            "chucVu":  "Phó Trưởng Phòng",
+                            "chucDanh":  "Cao đẳng tin học"
+                        },
+                        {
+                            "ma":  "00088",
+                            "hoTen":  "Nguyễn Minh Tuyên",
+                            "khoa":  "Phòng Công Nghệ Thông Tin",
+                            "chucVu":  "Trưởng phòng",
+                            "chucDanh":  "Kỹ sư CNTT"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Phòng Kế hoạch Tổng Hợp",
+        "quanSo":  24,
+        "lanhDao":  [
+                        {
+                            "ma":  "00362",
+                            "hoTen":  "Ma Huyền Trang",
+                            "khoa":  "Phòng Kế hoạch Tổng Hợp",
+                            "chucVu":  "Phó Trưởng Phòng",
+                            "chucDanh":  "Cử nhân Quản trị nhân lực"
+                        },
+                        {
+                            "ma":  "00008",
+                            "hoTen":  "Phan Vĩnh Khanh",
+                            "khoa":  "Phòng Kế hoạch Tổng Hợp",
+                            "chucVu":  "Phó Trưởng Phòng",
+                            "chucDanh":  "Y sĩ điều trị"
+                        },
+                        {
+                            "ma":  "00338",
+                            "hoTen":  "Bùi Thị Đào",
+                            "khoa":  "Phòng Kế hoạch Tổng Hợp",
+                            "chucVu":  "Tổ trưởng",
+                            "chucDanh":  "Điều dưỡng trung cấp"
+                        },
+                        {
+                            "ma":  "00260",
+                            "hoTen":  "Trần Đình Vũ",
+                            "khoa":  "Phòng Kế hoạch Tổng Hợp",
+                            "chucVu":  "Tổ trưởng",
+                            "chucDanh":  "Điều dưỡng Cao đẳng"
+                        },
+                        {
+                            "ma":  "00345",
+                            "hoTen":  "Hoàng Đức Luyện",
+                            "khoa":  "Phòng Kế hoạch Tổng Hợp",
+                            "chucVu":  "Tổ trưởng Tổ NVY-HN-BHYT",
+                            "chucDanh":  "Kỹ sư CNTT"
+                        },
+                        {
+                            "ma":  "00133",
+                            "hoTen":  "Ma Văn Hoàng",
+                            "khoa":  "Phòng Kế hoạch Tổng Hợp",
+                            "chucVu":  "Trưởng phòng",
+                            "chucDanh":  "Kỹ sư CNTT"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Phụ Sản",
+        "quanSo":  46,
+        "lanhDao":  [
+                        {
+                            "ma":  "00043",
+                            "hoTen":  "Nguyễn Thị Thanh Liễu",
+                            "khoa":  "Phụ Sản",
+                            "chucVu":  "Hộ sinh trưởng",
+                            "chucDanh":  "Cử nhân Điều dưỡng Sản Phụ Khoa"
+                        },
+                        {
+                            "ma":  "00436",
+                            "hoTen":  "Tạ Anh Kiên",
+                            "khoa":  "Phụ Sản",
+                            "chucVu":  "Phó giám đốc kiêm Trưởng khoa Phụ Sản",
+                            "chucDanh":  "Bác sĩ CKII"
+                        },
+                        {
+                            "ma":  "00150",
+                            "hoTen":  "Trần Công Dũng",
+                            "khoa":  "Phụ Sản",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Bác sĩ CKI"
+                        },
+                        {
+                            "ma":  "00403",
+                            "hoTen":  "Trịnh Thị Hạnh",
+                            "khoa":  "Phụ Sản",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Bác sĩ Nội trú"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "PKĐK Hùng Vương - Chân Mộng",
+        "quanSo":  39,
+        "lanhDao":  [
+                        {
+                            "ma":  "00330",
+                            "hoTen":  "Bùi Sinh Cung",
+                            "khoa":  "PKĐK Hùng Vương - Chân Mộng",
+                            "chucVu":  "Điều dưỡng trưởng phòng khám",
+                            "chucDanh":  "Điều dưỡng Đại học"
+                        },
+                        {
+                            "ma":  "00433",
+                            "hoTen":  "Nguyễn Đức Huỳnh",
+                            "khoa":  "PKĐK Hùng Vương - Chân Mộng",
+                            "chucVu":  "Giám đốc phòng khám",
+                            "chucDanh":  "Bác sĩ Đa khoa"
+                        },
+                        {
+                            "ma":  "01123",
+                            "hoTen":  "Nguyễn Kim Huệ",
+                            "khoa":  "PKĐK Hùng Vương - Chân Mộng",
+                            "chucVu":  "Kế toán trưởng phòng khám",
+                            "chucDanh":  "Kế toán đại học"
+                        },
+                        {
+                            "ma":  "00744",
+                            "hoTen":  "Đỗ Ngọc Hoàng",
+                            "khoa":  "PKĐK Hùng Vương - Chân Mộng",
+                            "chucVu":  "Tổ trưởng",
+                            "chucDanh":  "Nhân viên an ninh"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "PKĐK Hùng Vương - Kim Xuyên",
+        "quanSo":  37,
+        "lanhDao":  [
+                        {
+                            "ma":  "00069",
+                            "hoTen":  "Nguyễn Ngọc Thanh",
+                            "khoa":  "PKĐK Hùng Vương - Kim Xuyên",
+                            "chucVu":  "Điều dưỡng trưởng phòng khám",
+                            "chucDanh":  "Điều dưỡng Cao đẳng"
+                        },
+                        {
+                            "ma":  "00395",
+                            "hoTen":  "Nguyễn Tất Thành",
+                            "khoa":  "PKĐK Hùng Vương - Kim Xuyên",
+                            "chucVu":  "Giám đốc phòng khám",
+                            "chucDanh":  "Bác sĩ Nội trú"
+                        },
+                        {
+                            "ma":  "00991",
+                            "hoTen":  "Nguyễn Thị Hoài Thương",
+                            "khoa":  "PKĐK Hùng Vương - Kim Xuyên",
+                            "chucVu":  "Kế toán trưởng công ty",
+                            "chucDanh":  "Kế toán đại học"
+                        },
+                        {
+                            "ma":  "00979",
+                            "hoTen":  "Phạm Việt Đức",
+                            "khoa":  "PKĐK Hùng Vương - Kim Xuyên",
+                            "chucVu":  "Phó Giám đốc chuyên môn",
+                            "chucDanh":  "Bác sĩ CK YHCT"
+                        },
+                        {
+                            "ma":  "00813",
+                            "hoTen":  "Nguyễn Văn Cường",
+                            "khoa":  "PKĐK Hùng Vương - Kim Xuyên",
+                            "chucVu":  "Tổ trưởng",
+                            "chucDanh":  "Nhân viên an ninh"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "PKĐK Hùng Vương - Sơn Dương",
+        "quanSo":  48,
+        "lanhDao":  [
+                        {
+                            "ma":  "00034",
+                            "hoTen":  "Nguyễn Thị Hằng",
+                            "khoa":  "PKĐK Hùng Vương - Sơn Dương",
+                            "chucVu":  "Điều dưỡng trưởng phòng khám",
+                            "chucDanh":  "Điều dưỡng Cao đẳng"
+                        },
+                        {
+                            "ma":  "01134",
+                            "hoTen":  "Nguyễn Văn Thiết",
+                            "khoa":  "PKĐK Hùng Vương - Sơn Dương",
+                            "chucVu":  "Giám đốc phòng khám",
+                            "chucDanh":  "Bác sĩ CKI"
+                        },
+                        {
+                            "ma":  "00075",
+                            "hoTen":  "Trần Minh Sơn Tùng",
+                            "khoa":  "PKĐK Hùng Vương - Sơn Dương",
+                            "chucVu":  "Giám đốc phòng khám",
+                            "chucDanh":  "Kế toán đại học"
+                        },
+                        {
+                            "ma":  "00787",
+                            "hoTen":  "Nguyễn Thị Hồng Diệp",
+                            "khoa":  "PKĐK Hùng Vương - Sơn Dương",
+                            "chucVu":  "Kế toán trưởng phòng khám",
+                            "chucDanh":  "Kế toán đại học"
+                        },
+                        {
+                            "ma":  "00485",
+                            "hoTen":  "Nguyễn Văn Anh",
+                            "khoa":  "PKĐK Hùng Vương - Sơn Dương",
+                            "chucVu":  "Tổ trưởng",
+                            "chucDanh":  "Nhân viên an ninh"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "PKĐK Hùng Vương - Thanh Ba",
+        "quanSo":  37,
+        "lanhDao":  [
+                        {
+                            "ma":  "00334",
+                            "hoTen":  "Bùi Trọng Toàn",
+                            "khoa":  "PKĐK Hùng Vương - Thanh Ba",
+                            "chucVu":  "Điều dưỡng trưởng phòng khám",
+                            "chucDanh":  "Điều dưỡng Cao đẳng"
+                        },
+                        {
+                            "ma":  "01641",
+                            "hoTen":  "Phạm Thị Thúy Nga",
+                            "khoa":  "PKĐK Hùng Vương - Thanh Ba",
+                            "chucVu":  "Kế toán trưởng phòng khám",
+                            "chucDanh":  "Kế toán đại học"
+                        },
+                        {
+                            "ma":  "01055",
+                            "hoTen":  "Lê Ngọc Dung",
+                            "khoa":  "PKĐK Hùng Vương - Thanh Ba",
+                            "chucVu":  "Phó GĐ chuyên môn PK",
+                            "chucDanh":  "Bác sĩ CK Nhi"
+                        },
+                        {
+                            "ma":  "00538",
+                            "hoTen":  "Bùi Thị Phấn",
+                            "khoa":  "PKĐK Hùng Vương - Thanh Ba",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Bác sĩ Nội trú"
+                        },
+                        {
+                            "ma":  "01667",
+                            "hoTen":  "Bùi Hồng Sơn",
+                            "khoa":  "PKĐK Hùng Vương - Thanh Ba",
+                            "chucVu":  "Tổ trưởng",
+                            "chucDanh":  "Nhân viên an ninh"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Siêu Thị Hùng Vương Mart",
+        "quanSo":  14,
+        "lanhDao":  [
+                        {
+                            "ma":  "00777",
+                            "hoTen":  "Nguyễn Thị Ngọc Ánh",
+                            "khoa":  "Siêu Thị Hùng Vương Mart",
+                            "chucVu":  "Kế toán trưởng công ty",
+                            "chucDanh":  "Kế toán đại học"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Tài chính",
+        "quanSo":  17,
+        "lanhDao":  [
+                        {
+                            "ma":  "00257",
+                            "hoTen":  "Nguyễn Thành Long",
+                            "khoa":  "Tài chính",
+                            "chucVu":  "Phó Trưởng Phòng",
+                            "chucDanh":  "Kế toán đại học"
+                        },
+                        {
+                            "ma":  "01071",
+                            "hoTen":  "Vũ Ngọc Duy",
+                            "khoa":  "Tài chính",
+                            "chucVu":  "Phó Trưởng Phòng",
+                            "chucDanh":  "Kế toán đại học"
+                        },
+                        {
+                            "ma":  "00149",
+                            "hoTen":  "Phạm Thị Lan Hương",
+                            "khoa":  "Tài chính",
+                            "chucVu":  "Trưởng Ban",
+                            "chucDanh":  "Kế toán đại học"
+                        },
+                        {
+                            "ma":  "00107",
+                            "hoTen":  "Nguyễn Thị Thanh Nhàn",
+                            "khoa":  "Tài chính",
+                            "chucVu":  "Trưởng phòng kiêm kế toán trưởng",
+                            "chucDanh":  "Kế toán đại học"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Tim Mạch",
+        "quanSo":  31,
+        "lanhDao":  [
+                        {
+                            "ma":  "00409",
+                            "hoTen":  "Nguyễn Duy Hùng",
+                            "khoa":  "Tim Mạch",
+                            "chucVu":  "Điều dưỡng trưởng khoa",
+                            "chucDanh":  "Điều dưỡng Đại học"
+                        },
+                        {
+                            "ma":  "00449",
+                            "hoTen":  "Lưu Thanh Hùng",
+                            "khoa":  "Tim Mạch",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Thạc sĩ, Bác sĩ"
+                        },
+                        {
+                            "ma":  "01511",
+                            "hoTen":  "Phan Nhật Minh",
+                            "khoa":  "Tim Mạch",
+                            "chucVu":  "Phó Trưởng Phòng",
+                            "chucDanh":  "Bác sĩ Nội trú"
+                        },
+                        {
+                            "ma":  "00858",
+                            "hoTen":  "Piter Martinez Benitez",
+                            "khoa":  "Tim Mạch",
+                            "chucVu":  "Trưởng khoa",
+                            "chucDanh":  "Bác sĩ CKI"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Trung tâm cấp cứu 115",
+        "quanSo":  25,
+        "lanhDao":  [
+                        {
+                            "ma":  "00170",
+                            "hoTen":  "Lê Đức Dũng",
+                            "khoa":  "Trung tâm cấp cứu 115",
+                            "chucVu":  "Điều dưỡng trưởng bộ phận",
+                            "chucDanh":  "Điều dưỡng Cao đẳng"
+                        },
+                        {
+                            "ma":  "00396",
+                            "hoTen":  "Phùng Chí Nhân",
+                            "khoa":  "Trung tâm cấp cứu 115",
+                            "chucVu":  "Giám đốc Trung tâm cấp cứu 115",
+                            "chucDanh":  "Thạc sĩ, Bác sĩ"
+                        },
+                        {
+                            "ma":  "00266",
+                            "hoTen":  "Bùi Đức Dũng",
+                            "khoa":  "Trung tâm cấp cứu 115",
+                            "chucVu":  "Phó giám đốc trung tâm 115",
+                            "chucDanh":  "Bác sĩ CKI"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Trung tâm mua sắm tập trung",
+        "quanSo":  11,
+        "lanhDao":  [
+                        {
+                            "ma":  "00230",
+                            "hoTen":  "Phạm Đức Hân",
+                            "khoa":  "Trung tâm mua sắm tập trung",
+                            "chucVu":  "Giám đốc Trung tâm",
+                            "chucDanh":  "Thạc sĩ - Dược sĩ"
+                        },
+                        {
+                            "ma":  "00231",
+                            "hoTen":  "Hà Thị Vân Thanh",
+                            "khoa":  "Trung tâm mua sắm tập trung",
+                            "chucVu":  "Phó giám đốc Trung tâm mua sắm tập trung",
+                            "chucDanh":  "Kế toán đại học"
+                        },
+                        {
+                            "ma":  "00281",
+                            "hoTen":  "Phạm Thị Hải Yến",
+                            "khoa":  "Trung tâm mua sắm tập trung",
+                            "chucVu":  "Phó giám đốc Trung tâm mua sắm tập trung",
+                            "chucDanh":  "cử nhân sư phạm"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Ung Bướu và Chăm sóc giảm nhẹ",
+        "quanSo":  26,
+        "lanhDao":  [
+                        {
+                            "ma":  "00061",
+                            "hoTen":  "Nguyễn Văn Quân",
+                            "khoa":  "Ung Bướu và Chăm sóc giảm nhẹ",
+                            "chucVu":  "Điều dưỡng trưởng khoa",
+                            "chucDanh":  "Điều dưỡng Đại học"
+                        },
+                        {
+                            "ma":  "00253",
+                            "hoTen":  "Đinh Xuân Tuyên",
+                            "khoa":  "Ung Bướu và Chăm sóc giảm nhẹ",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Bác sĩ CKI"
+                        },
+                        {
+                            "ma":  "00423",
+                            "hoTen":  "Nguyễn Thị Hoa",
+                            "khoa":  "Ung Bướu và Chăm sóc giảm nhẹ",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Thạc sĩ, Bác sĩ"
+                        },
+                        {
+                            "ma":  "00644",
+                            "hoTen":  "Nghiêm Xuân Việt",
+                            "khoa":  "Ung Bướu và Chăm sóc giảm nhẹ",
+                            "chucVu":  "Trưởng khoa",
+                            "chucDanh":  "Bác sĩ CKI"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "Xét Nghiệm",
+        "quanSo":  30,
+        "lanhDao":  [
+                        {
+                            "ma":  "00695",
+                            "hoTen":  "Nguyễn Quang Trường",
+                            "khoa":  "Xét Nghiệm",
+                            "chucVu":  "Kỹ thuật viên trưởng khoa",
+                            "chucDanh":  "Kỹ thuật viên Đại học"
+                        },
+                        {
+                            "ma":  "01013",
+                            "hoTen":  "Nguyễn Trung Kiên",
+                            "khoa":  "Xét Nghiệm",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Kỹ thuật viên Đại học"
+                        },
+                        {
+                            "ma":  "00134",
+                            "hoTen":  "Trần Thị Khanh",
+                            "khoa":  "Xét Nghiệm",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Kỹ thuật viên Đại học"
+                        },
+                        {
+                            "ma":  "00412",
+                            "hoTen":  "Nguyễn Thị Thu Hà",
+                            "khoa":  "Xét Nghiệm",
+                            "chucVu":  "Trưởng khoa",
+                            "chucDanh":  "Bác sĩ Giải phẫu bệnh cơ bản"
+                        }
+                    ]
+    },
+    {
+        "tenKhoa":  "YHCT - PHCN",
+        "quanSo":  41,
+        "lanhDao":  [
+                        {
+                            "ma":  "00086",
+                            "hoTen":  "Trịnh Thị Hồng Nhung",
+                            "khoa":  "YHCT - PHCN",
+                            "chucVu":  "Điều dưỡng trưởng khoa",
+                            "chucDanh":  "Điều dưỡng Đại học"
+                        },
+                        {
+                            "ma":  "00462",
+                            "hoTen":  "Nguyễn Thị Minh Hải",
+                            "khoa":  "YHCT - PHCN",
+                            "chucVu":  "Kỹ thuật viên trưởng bộ phận",
+                            "chucDanh":  "Kỹ thuật viên Đại học"
+                        },
+                        {
+                            "ma":  "00948",
+                            "hoTen":  "Nguyễn Đức Anh",
+                            "khoa":  "YHCT - PHCN",
+                            "chucVu":  "Phó chủ nhiệm CLB văn thể",
+                            "chucDanh":  "Điều dưỡng Đại học"
+                        },
+                        {
+                            "ma":  "00477",
+                            "hoTen":  "Quách Nguyên Hải",
+                            "khoa":  "YHCT - PHCN",
+                            "chucVu":  "Phó trưởng Khoa",
+                            "chucDanh":  "Bác sĩ CK YHCT"
+                        },
+                        {
+                            "ma":  "00306",
+                            "hoTen":  "Phùng Đức Đạt",
+                            "khoa":  "YHCT - PHCN",
+                            "chucVu":  "Trưởng khoa",
+                            "chucDanh":  "Bác sĩ Nội trú"
+                        }
+                    ]
+    }
+]
