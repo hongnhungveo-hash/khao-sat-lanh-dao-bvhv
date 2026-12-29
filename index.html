@@ -1173,53 +1173,46 @@
     <!-- ==================== TAB 4: BAN GIÁM ĐỐC HỌP XÉT DUYỆT TÁI BỔ NHIỆM ==================== -->
     <section id="tab-bgd" class="tab-pane">
       <div class="bgd-editor-area no-print">
-        <div class="card">
-          <div class="toolbar" style="margin-bottom:14px;">
-            <div>
-              <h2 style="font-size:1.15rem; font-weight:700; color:var(--hv-navy);">Hội Đồng Ban Giám Đốc Thẩm Định &amp; Biểu Quyết Tái Bổ Nhiệm</h2>
-              <p style="font-size:0.82rem; color:var(--hv-text-sub); margin-top:2px;">Khu vực bảo mật riêng của Ban Giám đốc và Trưởng phòng KHTH — Đối chiếu dữ liệu thực tế nhiệm kỳ, xem ý kiến đóng góp ẩn danh và lập Biên bản Họp xét duyệt.</p>
-            </div>
-            <button class="btn btn-outline btn-sm" onclick="syncBgdData()">Đồng bộ dữ liệu BGĐ</button>
+        <!-- 1. XÉT DUYỆT -->
+        <div class="card" style="padding:18px 20px;">
+          <div class="toolbar" style="margin-bottom:12px;">
+            <h2 style="font-size:1.08rem; font-weight:700; color:var(--hv-navy);">Xét duyệt Ban Giám đốc</h2>
+            <button class="btn btn-outline btn-sm" onclick="syncBgdData()">Đồng bộ</button>
           </div>
 
-          <div class="form-grid">
+          <div class="form-grid" style="gap:12px;">
             <div class="form-group">
-              <label class="field-label">Đơn vị công tác</label>
+              <label class="field-label">Đơn vị</label>
               <select id="bgd-khoa" onchange="onBgdDeptChange()"></select>
             </div>
             <div class="form-group">
-              <label class="field-label">Lãnh đạo được xét duyệt</label>
+              <label class="field-label">Lãnh đạo</label>
               <select id="bgd-leader" onchange="onBgdLeaderChange()"></select>
             </div>
           </div>
 
-          <!-- Tóm tắt điểm tín nhiệm & Ý kiến đóng góp ẩn danh (chỉ BGĐ thấy) -->
-          <div id="bgd-profile-box" style="background:#F8FAFC; border:1px solid var(--hv-border); border-radius:11px; padding:14px 16px; margin:14px 0;">
-            <div style="display:flex; flex-wrap:wrap; gap:18px; align-items:center; justify-content:space-between; margin-bottom:10px;">
-              <div>
-                <div style="font-size:0.78rem; color:var(--hv-muted); font-weight:600; text-transform:uppercase;">Kết quả khảo sát tín nhiệm</div>
-                <div id="bgd-score-line" style="font-size:1.05rem; font-weight:700; color:var(--hv-navy); margin-top:2px;">Chưa chọn lãnh đạo</div>
-              </div>
+          <div id="bgd-profile-box" style="background:#F8FAFC; border:1px solid var(--hv-border); border-radius:10px; padding:12px 14px; margin:12px 0;">
+            <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:8px;">
+              <div id="bgd-score-line" style="font-size:0.98rem; font-weight:700; color:var(--hv-navy);">Chưa chọn lãnh đạo</div>
               <div id="bgd-warn-box"></div>
             </div>
-            <div style="border-top:1px solid var(--hv-border); padding-top:10px;">
-              <div style="font-size:0.82rem; font-weight:700; color:var(--hv-navy); margin-bottom:6px;">Ý kiến đóng góp ẩn danh của nhân viên (Chỉ hiển thị cho Ban Giám đốc):</div>
+            <div style="border-top:1px solid var(--hv-border); padding-top:8px;">
+              <div style="font-size:0.78rem; font-weight:700; color:var(--hv-muted); text-transform:uppercase; margin-bottom:4px;">Ý kiến ẩn danh</div>
               <div id="bgd-comments-list" style="font-size:0.84rem; color:var(--hv-text-sub);">Chưa có ý kiến đóng góp.</div>
             </div>
           </div>
 
-          <!-- Biểu quyết & Yêu cầu khắc phục -->
-          <div class="form-grid" style="grid-template-columns: 1fr 1fr 1.6fr 1.2fr; gap:12px;">
+          <div class="form-grid" style="grid-template-columns: 0.75fr 0.75fr 1.6fr 1.2fr; gap:10px;">
             <div class="form-group">
-              <label class="field-label">Số phiếu đồng ý</label>
+              <label class="field-label">Đồng ý</label>
               <input type="number" id="bgd-dongy" value="5" min="0" />
             </div>
             <div class="form-group">
-              <label class="field-label">Không đồng ý</label>
+              <label class="field-label">Không ĐY</label>
               <input type="number" id="bgd-khongdongy" value="0" min="0" />
             </div>
             <div class="form-group">
-              <label class="field-label">Kết luận của Ban Giám đốc</label>
+              <label class="field-label">Kết luận</label>
               <select id="bgd-ketluan">
                 <option value="Tái bổ nhiệm chính thức">Tái bổ nhiệm chính thức</option>
                 <option value="Thử thách 06 tháng">Thử thách 06 tháng</option>
@@ -1227,53 +1220,47 @@
               </select>
             </div>
             <div class="form-group">
-              <label class="field-label">Trình HĐTV phê duyệt</label>
+              <label class="field-label">Trình HĐTV</label>
               <select id="bgd-hdtv">
-                <option value="Có (Trình Chủ tịch HĐTV)">Có (Trình Chủ tịch HĐTV)</option>
-                <option value="Không (Thẩm quyền GĐ BV)">Không (Thẩm quyền GĐ BV)</option>
+                <option value="Có (Trình Chủ tịch HĐTV)">Có</option>
+                <option value="Không (Thẩm quyền GĐ BV)">Không</option>
               </select>
             </div>
           </div>
 
-          <div class="form-group" style="margin-top:12px;">
-            <label class="field-label">Yêu cầu khắc phục / Ghi chú</label>
-            <textarea id="bgd-ghichu" rows="2" placeholder="Ghi yêu cầu khắc phục (nếu có) hoặc ghi chú bổ sung của Ban Giám đốc..."></textarea>
+          <div class="form-group" style="margin-top:10px;">
+            <label class="field-label">Ghi chú</label>
+            <input type="text" id="bgd-ghichu" placeholder="Yêu cầu khắc phục hoặc ghi chú (nếu có)..." />
           </div>
 
-          <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:16px;">
-            <button id="btn-save-bgd" class="btn btn-primary" onclick="saveBgdReview()">Lưu Kết Luận Ban Giám Đốc</button>
-            <button class="btn btn-outline" onclick="clearBgdForm()">Làm mới</button>
-            <label style="display:inline-flex; align-items:center; gap:7px; font-size:0.85rem; font-weight:600; color:var(--hv-navy); background:#F1F5F9; padding:8px 12px; border-radius:9px; border:1px solid var(--hv-border); cursor:pointer;">
-              <input type="checkbox" id="bgd-auto-close" checked style="width:16px; height:16px; accent-color:var(--hv-blue);" />
-              Chốt &amp; đóng khảo sát người này (tránh trùng đợt sau)
+          <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px;">
+            <button id="btn-save-bgd" class="btn btn-primary btn-sm" style="padding:9px 18px;" onclick="saveBgdReview()">Lưu kết luận</button>
+            <button class="btn btn-outline btn-sm" style="padding:9px 14px;" onclick="clearBgdForm()">Làm mới</button>
+            <label style="display:inline-flex; align-items:center; gap:6px; font-size:0.83rem; font-weight:600; color:var(--hv-navy); cursor:pointer; margin-left:4px;">
+              <input type="checkbox" id="bgd-auto-close" checked style="width:15px; height:15px; accent-color:var(--hv-blue);" />
+              Đóng khảo sát
             </label>
           </div>
         </div>
 
-        <!-- Danh sách đã xét duyệt -->
-        <div class="card">
-          <div class="toolbar">
-            <div class="toolbar-group">
-              <h3 style="font-size:1rem; font-weight:700; color:var(--hv-navy);">Danh Sách Lãnh Đạo Đã Biểu Quyết</h3>
-            </div>
-            <div class="toolbar-group">
-              <button class="btn btn-outline btn-sm" onclick="closeAllFinalizedLeaders()" title="Đóng khảo sát cho tất cả lãnh đạo đã chốt kết luận BGĐ">Đóng KS tất cả đã chốt</button>
-              <button class="btn btn-primary btn-sm" onclick="printSheet('bgd_report')">In Báo Cáo (A4)</button>
-              <button class="btn btn-emerald btn-sm" onclick="exportBgdReportWord()">Tải Báo Cáo Word (.doc)</button>
-            </div>
+        <!-- 2. ĐÃ BIỂU QUYẾT & ĐÃ ĐÓNG -->
+        <div class="card" style="padding:18px 20px;">
+          <div class="toolbar" style="margin-bottom:10px;">
+            <h3 style="font-size:0.98rem; font-weight:700; color:var(--hv-navy);">Đã biểu quyết</h3>
+            <button class="btn btn-outline btn-sm" onclick="closeAllFinalizedLeaders()">Đóng tất cả</button>
           </div>
           <div class="table-wrap">
             <table class="data-table">
               <thead>
                 <tr>
                   <th>STT</th>
-                  <th style="text-align:left;">Đơn vị công tác</th>
-                  <th style="text-align:left;">Họ và tên Lãnh đạo</th>
-                  <th>Điểm KS</th>
-                  <th>Số phiếu ĐY / KĐY</th>
-                  <th>Kết luận BGĐ</th>
-                  <th>Trạng thái KS</th>
-                  <th style="text-align:left;">Yêu cầu khắc phục</th>
+                  <th style="text-align:left;">Đơn vị</th>
+                  <th style="text-align:left;">Lãnh đạo</th>
+                  <th>Điểm</th>
+                  <th>ĐY/KĐY</th>
+                  <th>Kết luận</th>
+                  <th>Trạng thái</th>
+                  <th style="text-align:left;">Ghi chú</th>
                   <th>Thao tác</th>
                 </tr>
               </thead>
@@ -1281,61 +1268,58 @@
             </table>
           </div>
 
-          <!-- Khu vực quản lý lãnh đạo đã đóng khảo sát -->
-          <div id="bgd-closed-panel" style="margin-top:14px; background:#F8FAFC; border:1px solid var(--hv-border); border-radius:10px; padding:12px 14px;">
-            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
-              <strong style="font-size:0.88rem; color:var(--hv-navy);">Danh sách đã ngắt / đóng khảo sát (ẩn khỏi Phiếu khảo sát đợt sau)</strong>
-              <span id="bgd-closed-count" style="font-size:0.8rem; font-weight:700; color:var(--hv-blue);">0 lãnh đạo đã đóng</span>
+          <div id="bgd-closed-panel" style="margin-top:12px; background:#F8FAFC; border:1px solid var(--hv-border); border-radius:9px; padding:10px 12px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+              <strong style="font-size:0.8rem; color:var(--hv-muted); text-transform:uppercase;">Đã đóng khảo sát</strong>
+              <span id="bgd-closed-count" style="font-size:0.78rem; font-weight:700; color:var(--hv-blue);">0 đã đóng</span>
             </div>
-            <div id="bgd-closed-list" style="display:flex; flex-wrap:wrap; gap:7px; font-size:0.82rem; color:var(--hv-muted);"></div>
+            <div id="bgd-closed-list" style="display:flex; flex-wrap:wrap; gap:6px; font-size:0.82rem; color:var(--hv-muted);"></div>
           </div>
         </div>
 
-        <!-- CẤU HÌNH BÁO CÁO TỔNG HỢP TÍN NHIỆM 2026 (MẪU MỚI DUY NHẤT) -->
-        <div id="bgd-report-controls" class="card" style="border-top:3px solid var(--hv-blue);">
+        <!-- 3. BÁO CÁO TÍN NHIỆM 2026 -->
+        <div id="bgd-report-controls" class="card" style="padding:18px 20px; border-top:3px solid var(--hv-blue);">
           <div class="toolbar" style="margin-bottom:12px;">
-            <h4 style="font-size:0.98rem; font-weight:700; color:var(--hv-navy);">
-              Báo cáo Tổng hợp kết quả bỏ phiếu tín nhiệm lãnh đạo các đơn vị năm 2026
-            </h4>
+            <h3 style="font-size:0.98rem; font-weight:700; color:var(--hv-navy);">Báo cáo tín nhiệm 2026</h3>
             <div class="toolbar-group">
-              <button class="btn btn-outline btn-sm" onclick="closeAllInCurrentReport()">Chốt &amp; đóng tất cả trong báo cáo này</button>
-              <button class="btn btn-primary btn-sm" onclick="printSheet('bgd_report')">In Báo Cáo (A4)</button>
-              <button class="btn btn-emerald btn-sm" onclick="exportBgdReportWord()">Tải Báo Cáo Word (.doc)</button>
+              <button class="btn btn-outline btn-sm" onclick="closeAllInCurrentReport()">Chốt &amp; đóng báo cáo</button>
+              <button class="btn btn-primary btn-sm" onclick="printSheet('bgd_report')">In A4</button>
+              <button class="btn btn-emerald btn-sm" onclick="exportBgdReportWord()">Tải Word</button>
             </div>
           </div>
-          <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr; gap:10px;">
+          <div class="form-grid" style="grid-template-columns: repeat(4, 1fr); gap:10px;">
             <div class="form-group">
-              <label class="field-label">Số hiệu báo cáo</label>
+              <label class="field-label">Số BC</label>
               <input type="text" id="rep-so" placeholder="VD: 12" oninput="renderBgdFinalReport()" />
             </div>
             <div class="form-group">
-              <label class="field-label">Ngày lập báo cáo</label>
+              <label class="field-label">Ngày lập</label>
               <input type="text" id="rep-date" oninput="renderBgdFinalReport()" />
             </div>
             <div class="form-group">
-              <label class="field-label">Từ ngày (khảo sát)</label>
+              <label class="field-label">Từ ngày</label>
               <input type="text" id="rep-start-date" placeholder="DD/MM/YYYY" oninput="renderBgdFinalReport()" />
             </div>
             <div class="form-group">
-              <label class="field-label">Đến ngày (khảo sát)</label>
+              <label class="field-label">Đến ngày</label>
               <input type="text" id="rep-end-date" placeholder="DD/MM/YYYY" oninput="renderBgdFinalReport()" />
             </div>
           </div>
           <div class="form-grid" style="grid-template-columns: 1.4fr 1fr 1fr; gap:10px; margin-top:10px;">
             <div class="form-group">
-              <label class="field-label">Phạm vi đưa vào báo cáo</label>
+              <label class="field-label">Phạm vi</label>
               <select id="rep-scope" onchange="renderBgdFinalReport()">
-                <option value="ALL_DATA">Tất cả lãnh đạo có dữ liệu khảo sát</option>
-                <option value="ONLY_CLOSED">Chỉ lãnh đạo đã chốt biên bản / đóng KS</option>
-                <option value="ONLY_BGD_REVIEWED">Chỉ lãnh đạo đã lưu kết luận BGĐ</option>
+                <option value="ALL_DATA">Tất cả có dữ liệu</option>
+                <option value="ONLY_CLOSED">Chỉ đã đóng khảo sát</option>
+                <option value="ONLY_BGD_REVIEWED">Chỉ đã lưu kết luận</option>
               </select>
             </div>
             <div class="form-group">
-              <label class="field-label">Tổng số phiếu phát ra (để trống = tự tính)</label>
+              <label class="field-label">Phiếu phát</label>
               <input type="number" id="rep-phat" min="0" placeholder="Tự tính" oninput="renderBgdFinalReport()" />
             </div>
             <div class="form-group">
-              <label class="field-label">Người ký (Trưởng phòng KHTH)</label>
+              <label class="field-label">Người ký</label>
               <input type="text" id="rep-signer" value="Ma Văn Hoàng" oninput="renderBgdFinalReport()" />
             </div>
           </div>
