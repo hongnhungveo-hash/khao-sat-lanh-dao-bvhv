@@ -23,16 +23,16 @@
       --hv-emerald-soft: #ecfdf3;
       --hv-gold: #f79009;
       --hv-gold-soft: #fffaeb;
-      --hv-bg: #f9fafb;
+      --hv-bg: #eef2f6;
       --hv-surface: #ffffff;
-      --hv-border: #d0d5dd;
-      --hv-border-light: #e4e7ec;
+      --hv-border: #c5cedb;
+      --hv-border-light: #d5dce6;
       --hv-text: #101828;
       --hv-text-sub: #344054;
-      --hv-muted: #667085;
-      --radius: 16px;
-      --shadow-sm: 0 1px 2px 0 rgba(16, 24, 40, 0.05);
-      --shadow-md: 0 4px 12px -2px rgba(16, 24, 40, 0.08), 0 2px 4px -2px rgba(16, 24, 40, 0.03);
+      --hv-muted: #526071;
+      --radius: 14px;
+      --shadow-sm: 0 2px 6px rgba(16, 24, 40, 0.06);
+      --shadow-md: 0 6px 18px -2px rgba(16, 24, 40, 0.1), 0 2px 6px -2px rgba(16, 24, 40, 0.05);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -46,14 +46,16 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* TOP NAVIGATION — TAILADMIN HEADER WITH SEGMENTED PILLS */
+    /* TOP NAVIGATION — HIGH-CONTRAST DISTINCT TABS */
     .topbar {
       background: #ffffff;
       color: var(--hv-text);
       position: sticky;
       top: 0;
       z-index: 100;
-      border-bottom: 1px solid var(--hv-border-light);
+      border-top: 3px solid var(--hv-blue);
+      border-bottom: 1.5px solid var(--hv-border-light);
+      box-shadow: 0 2px 8px rgba(16, 24, 40, 0.06);
     }
     .topbar-inner {
       max-width: 1280px;
@@ -115,21 +117,22 @@
     }
     .nav-tabs {
       display: flex;
-      gap: 4px;
-      background: #f2f4f7;
-      padding: 4px;
-      border-radius: 10px;
-      border: 1px solid var(--hv-border-light);
+      flex-wrap: wrap;
+      gap: 8px;
+      background: transparent;
+      padding: 4px 0;
+      border-radius: 0;
+      border: none;
     }
     .nav-tab {
-      border: none;
-      background: transparent;
-      color: var(--hv-muted);
+      border: 1.5px solid #cbd5e1;
+      background: #f8fafc;
+      color: #334155;
       font-family: inherit;
-      font-weight: 500;
+      font-weight: 600;
       font-size: 0.85rem;
-      padding: 7px 14px;
-      border-radius: 7px;
+      padding: 8px 16px;
+      border-radius: 10px;
       cursor: pointer;
       transition: all 0.16s ease;
       display: flex;
@@ -138,14 +141,36 @@
       white-space: nowrap;
     }
     .nav-tab:hover {
-      color: var(--hv-navy);
-      background: rgba(255, 255, 255, 0.55);
+      color: var(--hv-blue);
+      border-color: #93b4ff;
+      background: #eff4ff;
     }
     .nav-tab.active {
-      background: #ffffff;
-      color: var(--hv-navy);
+      background: linear-gradient(135deg, #465fff 0%, #3641f5 100%);
+      border-color: #3641f5;
+      color: #ffffff;
       font-weight: 600;
-      box-shadow: 0 1px 3px rgba(16, 24, 40, 0.1), 0 1px 2px rgba(16, 24, 40, 0.06);
+      box-shadow: 0 4px 12px rgba(70, 95, 255, 0.32);
+    }
+    .nav-tab[data-tab="survey"].active {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      border-color: #1d4ed8;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32);
+    }
+    .nav-tab[data-tab="dashboard"].active {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      border-color: #047857;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.32);
+    }
+    .nav-tab[data-tab="minutes"].active {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      border-color: #b45309;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.3);
+    }
+    .nav-tab[data-tab="bgd"].active {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-color: #0f172a;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.32);
     }
 
     /* MAIN CONTAINER */
@@ -161,18 +186,38 @@
     .tab-pane { display: none; }
     .tab-pane.active { display: block; }
 
-    /* CARDS — TAILADMIN ROUNDED-2XL */
+    /* CARDS — DISTINCT FRAMED SECTIONS */
     .card {
       background: var(--hv-surface);
-      border: 1px solid var(--hv-border-light);
+      border: 1.5px solid var(--hv-border-light);
       border-radius: var(--radius);
       box-shadow: var(--shadow-sm);
       padding: 22px 24px;
       margin-bottom: 20px;
     }
+    .card-accent-blue { border-top: 4px solid #2563eb; }
+    .card-accent-emerald { border-top: 4px solid #059669; }
+    .card-accent-indigo { border-top: 4px solid #465fff; }
+    .card-accent-navy { border-top: 4px solid #0f172a; }
+    .section-head-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: -22px -24px 16px -24px;
+      padding: 13px 22px;
+      border-bottom: 1px solid var(--hv-border-light);
+      border-radius: 12px 12px 0 0;
+      background: #f8fafc;
+    }
+    .section-head-bar.tint-indigo { background: #eef2ff; border-bottom-color: #c7d2fe; }
+    .section-head-bar.tint-emerald { background: #ecfdf5; border-bottom-color: #a7f3d0; }
+    .section-head-bar.tint-navy { background: #f1f5f9; border-bottom-color: #cbd5e1; }
     .hero-card {
-      background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
-      border: 1px solid #d9e4ff;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f6ff 100%);
+      border: 1.5px solid #bfdbfe;
+      border-top: 4px solid #2563eb;
     }
     .hero-tag {
       display: inline-flex;
@@ -457,11 +502,15 @@
     @media (max-width: 860px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
     .kpi-card {
       background: #fff;
-      border: 1px solid var(--hv-border-light);
-      border-radius: 16px;
+      border: 1.5px solid var(--hv-border-light);
+      border-top: 4px solid #2563eb;
+      border-radius: 14px;
       padding: 18px 20px;
       box-shadow: var(--shadow-sm);
     }
+    .kpi-card:nth-child(2) { border-top-color: #465fff; }
+    .kpi-card:nth-child(3) { border-top-color: #d97706; }
+    .kpi-card:nth-child(4) { border-top-color: #059669; }
     .kpi-label {
       font-size: 0.78rem;
       font-weight: 500;
@@ -1185,9 +1234,9 @@
     <section id="tab-bgd" class="tab-pane">
       <div class="bgd-editor-area no-print">
         <!-- 1. XÉT DUYỆT -->
-        <div class="card" style="padding:18px 20px;">
-          <div class="toolbar" style="margin-bottom:12px;">
-            <h2 style="font-size:1.08rem; font-weight:700; color:var(--hv-navy);">Xét duyệt Ban Giám đốc</h2>
+        <div class="card card-accent-indigo">
+          <div class="section-head-bar tint-indigo">
+            <h2 style="font-size:1.02rem; font-weight:700; color:#1e3a8a;">1. Xét duyệt Ban Giám đốc</h2>
             <button class="btn btn-outline btn-sm" onclick="syncBgdData()">Đồng bộ</button>
           </div>
 
@@ -1255,9 +1304,9 @@
         </div>
 
         <!-- 2. ĐÃ BIỂU QUYẾT & ĐÃ ĐÓNG -->
-        <div class="card" style="padding:18px 20px;">
-          <div class="toolbar" style="margin-bottom:10px;">
-            <h3 style="font-size:0.98rem; font-weight:700; color:var(--hv-navy);">Đã biểu quyết</h3>
+        <div class="card card-accent-emerald">
+          <div class="section-head-bar tint-emerald">
+            <h3 style="font-size:0.98rem; font-weight:700; color:#065f46;">2. Đã biểu quyết</h3>
             <button class="btn btn-outline btn-sm" onclick="closeAllFinalizedLeaders()">Đóng tất cả</button>
           </div>
           <div class="table-wrap">
@@ -1289,9 +1338,9 @@
         </div>
 
         <!-- 3. BÁO CÁO TÍN NHIỆM 2026 -->
-        <div id="bgd-report-controls" class="card" style="padding:18px 20px; border-top:3px solid var(--hv-blue);">
-          <div class="toolbar" style="margin-bottom:12px;">
-            <h3 style="font-size:0.98rem; font-weight:700; color:var(--hv-navy);">Báo cáo tín nhiệm 2026</h3>
+        <div id="bgd-report-controls" class="card card-accent-navy">
+          <div class="section-head-bar tint-navy">
+            <h3 style="font-size:0.98rem; font-weight:700; color:#0f172a;">3. Báo cáo tín nhiệm 2026</h3>
             <div class="toolbar-group">
               <button class="btn btn-outline btn-sm" onclick="closeAllInCurrentReport()">Chốt &amp; đóng báo cáo</button>
               <button class="btn btn-primary btn-sm" onclick="printSheet('bgd_report')">In A4</button>
