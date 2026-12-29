@@ -514,6 +514,38 @@
     .badge-tb { background: #FEF3C7; color: #92400E; }
     .badge-yk { background: #FEE2E2; color: #991B1B; }
     .badge-warn { background: #FEE2E2; color: #B91C1C; border: 1px solid #FCA5A5; }
+    .badge-closed { background: #E2E8F0; color: #334155; border: 1px solid #CBD5E1; }
+    .bgd-view-switch {
+      display: inline-flex;
+      gap: 6px;
+      background: #E2E8F0;
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .bgd-view-btn {
+      border: none;
+      background: transparent;
+      color: var(--hv-text-sub);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .bgd-view-btn.active {
+      background: var(--hv-blue);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(0, 75, 141, 0.22);
+    }
+    .report-page-break {
+      border-top: 2px dashed #CBD5E1;
+      margin: 24pt 0 18pt 0;
+      page-break-before: always;
+      break-before: page;
+    }
 
     .toolbar {
       display: flex;
@@ -755,8 +787,10 @@
       .topbar, .no-print, .minutes-controls, .bgd-editor-area, .toast, .modal-backdrop { display: none !important; }
       .container { margin: 0 !important; padding: 0 !important; max-width: none !important; }
       .tab-pane { display: none !important; }
-      body:not(.print-bgd) #tab-minutes { display: block !important; }
-      body.print-bgd #tab-bgd { display: block !important; }
+      body:not(.print-bgd-report) #tab-minutes { display: block !important; }
+      body.print-bgd-report #tab-bgd { display: block !important; }
+      body.print-bgd-report #bgd-final-report-paper { display: block !important; }
+      .report-page-break { border-top: none !important; margin: 0 !important; page-break-before: always; break-before: page; }
       .minutes-layout { display: block !important; }
       .paper-sheet {
         box-shadow: none !important;
@@ -902,6 +936,10 @@
           <div class="toolbar-group">
             <label style="font-weight:700; font-size:0.88rem;">Đơn vị công tác:</label>
             <select id="dash-filter-khoa" onchange="renderDashboard()" style="width:270px;"></select>
+            <label style="display:inline-flex; align-items:center; gap:5px; font-size:0.83rem; font-weight:600; color:var(--hv-text-sub); cursor:pointer;">
+              <input type="checkbox" id="dash-hide-closed" onchange="renderDashboard()" style="width:auto;" />
+              Ẩn đã chốt
+            </label>
           </div>
           <div class="toolbar-group">
             <button class="btn btn-outline btn-sm" onclick="seedSampleData()">Nạp dữ liệu mẫu (Test)</button>
@@ -1202,9 +1240,13 @@
             <textarea id="bgd-ghichu" rows="2" placeholder="Ghi yêu cầu khắc phục (nếu có) hoặc ghi chú bổ sung của Ban Giám đốc..."></textarea>
           </div>
 
-          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+          <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:16px;">
             <button id="btn-save-bgd" class="btn btn-primary" onclick="saveBgdReview()">Lưu Kết Luận Ban Giám Đốc</button>
             <button class="btn btn-outline" onclick="clearBgdForm()">Làm mới</button>
+            <label style="display:inline-flex; align-items:center; gap:7px; font-size:0.85rem; font-weight:600; color:var(--hv-navy); background:#F1F5F9; padding:8px 12px; border-radius:9px; border:1px solid var(--hv-border); cursor:pointer;">
+              <input type="checkbox" id="bgd-auto-close" checked style="width:16px; height:16px; accent-color:var(--hv-blue);" />
+              Chốt &amp; đóng khảo sát người này (tránh trùng đợt sau)
+            </label>
           </div>
         </div>
 
@@ -1213,11 +1255,11 @@
           <div class="toolbar">
             <div class="toolbar-group">
               <h3 style="font-size:1rem; font-weight:700; color:var(--hv-navy);">Danh Sách Lãnh Đạo Đã Biểu Quyết</h3>
-              <select id="bgd-print-person" onchange="onSelectBgdPrintPerson()" style="width:260px; padding:6px 10px; font-size:0.84rem;"></select>
             </div>
             <div class="toolbar-group">
-              <button class="btn btn-primary btn-sm" onclick="printSheet('bgd')">In</button>
-              <button class="btn btn-emerald btn-sm" onclick="exportBgdWord()">Tải xuống</button>
+              <button class="btn btn-outline btn-sm" onclick="closeAllFinalizedLeaders()" title="Đóng khảo sát cho tất cả lãnh đạo đã chốt kết luận BGĐ">Đóng KS tất cả đã chốt</button>
+              <button class="btn btn-primary btn-sm" onclick="printSheet('bgd_report')">In Báo Cáo (A4)</button>
+              <button class="btn btn-emerald btn-sm" onclick="exportBgdReportWord()">Tải Báo Cáo Word (.doc)</button>
             </div>
           </div>
           <div class="table-wrap">
@@ -1230,6 +1272,7 @@
                   <th>Điểm KS</th>
                   <th>Số phiếu ĐY / KĐY</th>
                   <th>Kết luận BGĐ</th>
+                  <th>Trạng thái KS</th>
                   <th style="text-align:left;">Yêu cầu khắc phục</th>
                   <th>Thao tác</th>
                 </tr>
@@ -1238,100 +1281,70 @@
             </table>
           </div>
 
-          <!-- Cấu hình thông tin cuộc họp & Thành phần dự họp dạng list chọn -->
-          <div style="margin-top:16px; padding-top:14px; border-top:1px solid var(--hv-border);">
-            <h4 style="font-size:0.9rem; font-weight:700; color:var(--hv-navy); margin-bottom:10px;">Thông tin cuộc họp &amp; Thành phần tham dự</h4>
-            <div class="form-grid" style="grid-template-columns: 1fr 1fr; gap:10px; margin-bottom:12px;">
-              <div class="form-group">
-                <label class="field-label">Giờ họp</label>
-                <input type="text" id="bgd-meet-time" value="14 giờ 00 phút" oninput="renderBgdMinutesPreview()" />
-              </div>
-              <div class="form-group">
-                <label class="field-label">Ngày họp</label>
-                <input type="text" id="bgd-meet-date" oninput="renderBgdMinutesPreview()" />
-              </div>
+          <!-- Khu vực quản lý lãnh đạo đã đóng khảo sát -->
+          <div id="bgd-closed-panel" style="margin-top:14px; background:#F8FAFC; border:1px solid var(--hv-border); border-radius:10px; padding:12px 14px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+              <strong style="font-size:0.88rem; color:var(--hv-navy);">Danh sách đã ngắt / đóng khảo sát (ẩn khỏi Phiếu khảo sát đợt sau)</strong>
+              <span id="bgd-closed-count" style="font-size:0.8rem; font-weight:700; color:var(--hv-blue);">0 lãnh đạo đã đóng</span>
             </div>
+            <div id="bgd-closed-list" style="display:flex; flex-wrap:wrap; gap:7px; font-size:0.82rem; color:var(--hv-muted);"></div>
+          </div>
+        </div>
 
+        <!-- CẤU HÌNH BÁO CÁO TỔNG HỢP TÍN NHIỆM 2026 (MẪU MỚI DUY NHẤT) -->
+        <div id="bgd-report-controls" class="card" style="border-top:3px solid var(--hv-blue);">
+          <div class="toolbar" style="margin-bottom:12px;">
+            <h4 style="font-size:0.98rem; font-weight:700; color:var(--hv-navy);">
+              Báo cáo Tổng hợp kết quả bỏ phiếu tín nhiệm lãnh đạo các đơn vị năm 2026
+            </h4>
+            <div class="toolbar-group">
+              <button class="btn btn-outline btn-sm" onclick="closeAllInCurrentReport()">Chốt &amp; đóng tất cả trong báo cáo này</button>
+              <button class="btn btn-primary btn-sm" onclick="printSheet('bgd_report')">In Báo Cáo (A4)</button>
+              <button class="btn btn-emerald btn-sm" onclick="exportBgdReportWord()">Tải Báo Cáo Word (.doc)</button>
+            </div>
+          </div>
+          <div class="form-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr; gap:10px;">
             <div class="form-group">
-              <label class="field-label">Chọn thành phần tham gia họp (tích chọn để đưa vào biên bản, mỗi người 1 dòng):</label>
-              <div id="bgd-participants-checks" style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;"></div>
-              <div style="display:flex; gap:8px; margin-top:8px;">
-                <input type="text" id="inp-add-participant" placeholder="Thêm thành viên khác (VD: Ông Nguyễn Văn A – Chức vụ)..." style="flex:1; padding:7px 10px; font-size:0.84rem;" />
-                <button class="btn btn-outline btn-sm" onclick="addCustomParticipant()">Thêm</button>
-              </div>
+              <label class="field-label">Số hiệu báo cáo</label>
+              <input type="text" id="rep-so" placeholder="VD: 12" oninput="renderBgdFinalReport()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label">Ngày lập báo cáo</label>
+              <input type="text" id="rep-date" oninput="renderBgdFinalReport()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label">Từ ngày (khảo sát)</label>
+              <input type="text" id="rep-start-date" placeholder="DD/MM/YYYY" oninput="renderBgdFinalReport()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label">Đến ngày (khảo sát)</label>
+              <input type="text" id="rep-end-date" placeholder="DD/MM/YYYY" oninput="renderBgdFinalReport()" />
+            </div>
+          </div>
+          <div class="form-grid" style="grid-template-columns: 1.4fr 1fr 1fr; gap:10px; margin-top:10px;">
+            <div class="form-group">
+              <label class="field-label">Phạm vi đưa vào báo cáo</label>
+              <select id="rep-scope" onchange="renderBgdFinalReport()">
+                <option value="ALL_DATA">Tất cả lãnh đạo có dữ liệu khảo sát</option>
+                <option value="ONLY_CLOSED">Chỉ lãnh đạo đã chốt biên bản / đóng KS</option>
+                <option value="ONLY_BGD_REVIEWED">Chỉ lãnh đạo đã lưu kết luận BGĐ</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="field-label">Tổng số phiếu phát ra (để trống = tự tính)</label>
+              <input type="number" id="rep-phat" min="0" placeholder="Tự tính" oninput="renderBgdFinalReport()" />
+            </div>
+            <div class="form-group">
+              <label class="field-label">Người ký (Trưởng phòng KHTH)</label>
+              <input type="text" id="rep-signer" value="Ma Văn Hoàng" oninput="renderBgdFinalReport()" />
             </div>
           </div>
         </div>
       </div>
 
-      <!-- BẢN XEM TRƯỚC BIÊN BẢN HỌP BAN GIÁM ĐỐC (GỌN 1 TRANG A4 CHUẨN NĐ 30) -->
-      <div id="bgd-minutes-paper" class="paper-sheet" style="font-size:12.5pt; line-height:1.32; min-height:auto;">
-        <table class="paper-header-tbl" style="width:100%; border-collapse:collapse; margin-bottom:4pt; table-layout:fixed;">
-          <tr>
-            <td style="width:45%; text-align:center; vertical-align:top; border:none; padding:0 4pt 0 0;">
-              <div class="paper-org-1">CÔNG TY TNHH PHÁT TRIỂN Y HỌC VIỆT</div>
-              <div class="paper-org-2">BỆNH VIỆN ĐA KHOA HÙNG VƯƠNG</div>
-              <div class="paper-line-left"></div>
-            </td>
-            <td style="width:55%; text-align:center; vertical-align:top; border:none; padding:0 0 0 4pt;">
-              <div class="paper-nat-1">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
-              <div class="paper-nat-2">Độc lập – Tự do – Hạnh phúc</div>
-            </td>
-          </tr>
-        </table>
-        <div style="text-align:right; font-style:italic; font-size:11.5pt; margin-bottom:8pt;">
-          Chí Đám, ngày <span id="bp-d">28</span> tháng <span id="bp-m">12</span> năm <span id="bp-y">2026</span>
-        </div>
-
-        <div class="paper-title" style="font-size:14pt; margin-top:4pt;">BIÊN BẢN HỌP BAN GIÁM ĐỐC</div>
-        <div class="paper-subtitle" style="font-size:12.5pt; margin-bottom:10pt;">V/v xét duyệt, biểu quyết tái bổ nhiệm cán bộ lãnh đạo cấp trung</div>
-
-        <p class="paper-para">
-          Hôm nay, vào hồi <span id="bp-time">14 giờ 00 phút</span>, ngày <span id="bp-full-date">28/12/2026</span>, tại Phòng họp Bệnh viện Đa khoa Hùng Vương, Ban Giám đốc Bệnh viện tiến hành họp xét duyệt và biểu quyết tái bổ nhiệm cán bộ lãnh đạo cấp trung.
-        </p>
-
-        <div class="paper-section" style="margin-top:7pt; margin-bottom:3pt;">I. THÀNH PHẦN DỰ HỌP:</div>
-        <ul id="bp-participants-list" class="paper-list" style="margin:2pt 0 6pt 0;"></ul>
-
-        <div class="paper-section" style="margin-top:7pt; margin-bottom:4pt;">II. KẾT QUẢ BIỂU QUYẾT XÉT DUYỆT:</div>
-        <table class="paper-table" style="font-size:12pt; table-layout:fixed; width:99.6%; margin:4pt auto 8pt auto;">
-          <thead>
-            <tr>
-              <th style="width:23%;">Họ và tên</th>
-              <th style="width:27%;">Chức vụ – Đơn vị</th>
-              <th style="width:15%;">Điểm KS<br/>(Xếp loại)</th>
-              <th style="width:14%;">Biểu quyết<br/>(ĐY / KĐY)</th>
-              <th style="width:21%;">Kết luận BGĐ</th>
-            </tr>
-          </thead>
-          <tbody id="bp-tbody"></tbody>
-        </table>
-        <p id="bp-ghichu-line" class="paper-para" style="margin-top:4pt; margin-bottom:6pt;"></p>
-
-        <div class="paper-section" style="margin-top:7pt; margin-bottom:3pt;">III. KẾT LUẬN CHUNG:</div>
-        <p class="paper-para">
-          Giao Phòng Kế hoạch Tổng hợp hoàn thiện hồ sơ, ban hành Quyết định tái bổ nhiệm (hoặc trình Chủ tịch Hội đồng Thành viên phê duyệt đối với chức danh thuộc thẩm quyền HĐTV) theo quy định.
-        </p>
-        <p class="paper-closing" style="margin-top:6pt; margin-bottom:12pt;">
-          Cuộc họp kết thúc cùng ngày, Biên bản đã được thông qua trước toàn thể Ban Giám đốc và nhất trí ký tên xác nhận./.
-        </p>
-
-        <table class="paper-sigs-tbl" style="width:100%; border-collapse:collapse; table-layout:fixed; margin-top:4pt;">
-          <tr>
-            <td style="width:50%; text-align:center; vertical-align:top; font-weight:700; font-size:12pt; border:none; padding:0 6pt;">
-              THƯ KÝ CUỘC HỌP<br/>
-              <span style="font-weight:400; font-style:italic; font-size:11pt;">(Ký và ghi rõ họ tên)</span>
-              <div style="height:52pt;"></div>
-              <div id="bp-sig-sec">Ma Văn Hoàng</div>
-            </td>
-            <td style="width:50%; text-align:center; vertical-align:top; font-weight:700; font-size:12pt; border:none; padding:0 6pt;">
-              CHỦ TRÌ CUỘC HỌP<br/>GIÁM ĐỐC BỆNH VIỆN<br/>
-              <span style="font-weight:400; font-style:italic; font-size:11pt;">(Ký, ghi rõ họ tên và đóng dấu)</span>
-              <div style="height:40pt;"></div>
-              <div id="bp-sig-chair">Đặng Thanh Hải</div>
-            </td>
-          </tr>
-        </table>
+      <!-- BÁO CÁO TỔNG HỢP KẾT QUẢ BỎ PHIẾU TÍN NHIỆM LÃNH ĐẠO 2026 (MẪU CHÍNH THỨC DUY NHẤT) -->
+      <div id="bgd-final-report-paper" class="paper-sheet" style="display:block; font-size:13pt; line-height:1.35;">
+        <div id="bgd-final-report-content"></div>
       </div>
     </section>
   </main>
@@ -1394,6 +1407,7 @@
     const STORAGE_KEY_URL = "bvhv_ks_gas_url_v1";
     const STORAGE_KEY_DATA = "bvhv_ks_local_responses_v1";
     const STORAGE_KEY_BGD = "bvhv_ks_bgd_reviews_v1";
+    const STORAGE_KEY_CLOSED = "bvhv_ks_closed_leaders_v1";
 
     // DANH MỤC 36 KHOA/PHÒNG & 150 LÃNH ĐẠO (TRÍCH XUẤT TỪ NHÂN SỰ 26/12/2026)
     let DEPARTMENTS = [{"tenKhoa":"Ban giám đốc","quanSo":3,"lanhDao":[{"ma":"00004","hoTen":"Đặng Thanh Hải","khoa":"Ban giám đốc","chucVu":"Giám đốc bệnh viện","chucDanh":"Bác sĩ CKII"},{"ma":"01155","hoTen":"Nguyễn Trạch Dân","khoa":"Ban giám đốc","chucVu":"Phó giám đốc","chucDanh":"Thạc sĩ, Bác sĩ"},{"ma":"00005","hoTen":"Nguyễn Văn Ngọc","khoa":"Ban giám đốc","chucVu":"Phó giám đốc","chucDanh":"Bác sĩ CKII"}]},{"tenKhoa":"Ban Kiểm soát","quanSo":3,"lanhDao":[{"ma":"00143","hoTen":"Nguyễn Minh Hòa","khoa":"Ban Kiểm soát","chucVu":"Trưởng Ban Kiểm Soát","chucDanh":"Kế toán đại học"}]},{"tenKhoa":"Chẩn Đoán Hình Ảnh","quanSo":39,"lanhDao":[{"ma":"00296","hoTen":"Nguyễn Thành Lâm","khoa":"Chẩn Đoán Hình Ảnh","chucVu":"Kỹ thuật viên trưởng","chucDanh":"Kỹ thuật viên Đại học"},{"ma":"00102","hoTen":"Lê Đức Mạnh","khoa":"Chẩn Đoán Hình Ảnh","chucVu":"Kỹ thuật viên trưởng bộ phận","chucDanh":"Kỹ thuật viên Cao đẳng"},{"ma":"00383","hoTen":"Nguyễn Hoài Nam","khoa":"Chẩn Đoán Hình Ảnh","chucVu":"Phó trưởng Khoa","chucDanh":"Bác sĩ CKI"},{"ma":"00018","hoTen":"Trần Văn Kiên","khoa":"Chẩn Đoán Hình Ảnh","chucVu":"Phó trưởng Khoa","chucDanh":"Thạc sĩ, Bác sĩ"},{"ma":"00225","hoTen":"Trương Minh Học","khoa":"Chẩn Đoán Hình Ảnh","chucVu":"Phó trưởng Khoa","chucDanh":"Bác sĩ Chẩn đoán hình ảnh cơ bản"},{"ma":"00014","hoTen":"Ngô Văn Quý","khoa":"Chẩn Đoán Hình Ảnh","chucVu":"Trưởng khoa","chucDanh":"Bác sĩ CKI"}]},{"tenKhoa":"Chấn thương chỉnh hình - Ngoại thần kinh","quanSo":30,"lanhDao":[{"ma":"00192","hoTen":"Hà Huy Hùng","khoa":"Chấn thương chỉnh hình - Ngoại thần kinh","chucVu":"Điều dưỡng trưởng khoa","chucDanh":"Điều dưỡng trung cấp"},{"ma":"00608","hoTen":"Bùi Mạnh Hiệp","khoa":"Chấn thương chỉnh hình - Ngoại thần kinh","chucVu":"Phó trưởng Khoa","chucDanh":"Bác sĩ Nội trú"},{"ma":"00859","hoTen":"Sùng Seo Xướng","khoa":"Chấn thương chỉnh hình - Ngoại thần kinh","chucVu":"Phó trưởng Khoa","chucDanh":"Bác sĩ Nội trú"},{"ma":"00062","hoTen":"Nguyễn Xuân Chiến","khoa":"Chấn thương chỉnh hình - Ngoại thần kinh","chucVu":"Trưởng khoa","chucDanh":"Bác sĩ CKI"}]},{"tenKhoa":"Da liễu - Thẩm mỹ","quanSo":9,"lanhDao":[{"ma":"00587","hoTen":"Hồ Thị Phương Thảo","khoa":"Da liễu - Thẩm mỹ","chucVu":"Điều dưỡng trưởng khoa","chucDanh":"Điều dưỡng Cao đẳng"},{"ma":"00340","hoTen":"Trần Thị Ngoan","khoa":"Da liễu - Thẩm mỹ","chucVu":"Trưởng khoa","chucDanh":"Bác sĩ CKI"}]},{"tenKhoa":"Điều Dưỡng","quanSo":3,"lanhDao":[{"ma":"00206","hoTen":"Nguyễn Thị Hồng Tiệp","khoa":"Điều Dưỡng","chucVu":"Chủ tịch Công đoàn","chucDanh":"Cử nhân công tác xã hội"},{"ma":"00036","hoTen":"Trần Thị Minh Phương","khoa":"Điều Dưỡng","chucVu":"Điều dưỡng trưởng Bệnh viện","chucDanh":"Điều dưỡng Chuyên khoa 1"}]},{"tenKhoa":"Dinh Dưỡng","quanSo":38,"lanhDao":[{"ma":"00114","hoTen":"Nguyễn Thị Hà","khoa":"Dinh Dưỡng","chucVu":"Bếp phó","chucDanh":"Nhân viên cấp dưỡng"},{"ma":"00574","hoTen":"Bùi Xuân Mạnh","khoa":"Dinh Dưỡng","chucVu":"Bếp trưởng","chucDanh":"Nhân viên cấp dưỡng"},{"ma":"00827","hoTen":"Ban Văn Tuyền","khoa":"Dinh Dưỡng","chucVu":"Tổ trưởng","chucDanh":"Nhân viên cấp dưỡng"},{"ma":"00585","hoTen":"Lê Văn Hởi","khoa":"Dinh Dưỡng","chucVu":"Tổ trưởng","chucDanh":"Nhân viên cấp dưỡng"},{"ma":"00565","hoTen":"Phạm Thị Luyên","khoa":"Dinh Dưỡng","chucVu":"Tổ trưởng","chucDanh":"Nhân viên cấp dưỡng"},{"ma":"00932","hoTen":"Lê Thị Luyến","khoa":"Dinh Dưỡng","chucVu":"Tổ trưởng Tổ chế biến","chucDanh":"Nhân viên cấp dưỡng"}]},{"tenKhoa":"Đội Lái Xe","quanSo":15,"lanhDao":[{"ma":"01104","hoTen":"Đặng Đức Đoàn","khoa":"Đội Lái Xe","chucVu":"Đội phó","chucDanh":"Cao đẳng kỹ thuật hóa học"},{"ma":"00480","hoTen":"Nguyễn Duy Côn","khoa":"Đội Lái Xe","chucVu":"Đội phó","chucDanh":"Nhân viên lái xe"},{"ma":"00717","hoTen":"Nguyễn Tư Duy","khoa":"Đội Lái Xe","chucVu":"Đội trưởng lái xe","chucDanh":"Nhân viên lái xe"}]},{"tenKhoa":"Dược","quanSo":26,"lanhDao":[{"ma":"00424","hoTen":"Tống Thanh Bình","khoa":"Dược","chucVu":"Phó trưởng Khoa","chucDanh":"Dược sĩ CKI"},{"ma":"00407","hoTen":"Nguyễn Thị Hằng","khoa":"Dược","chucVu":"Tổ trưởng","chucDanh":"Thạc sĩ - Dược sĩ"}]},{"tenKhoa":"HĐQT","quanSo":3,"lanhDao":[{"ma":"00001","hoTen":"Phạm Văn Học","khoa":"HĐQT","chucVu":"Chủ tịch HĐQT - TGĐ","chucDanh":"Luật sư"},{"ma":"00002","hoTen":"Trần Liên Việt","khoa":"HĐQT","chucVu":"Thành viên HĐQT - Phó Tổng Giám đốc","chucDanh":"Thạc sĩ Luật"},{"ma":"00003","hoTen":"Nguyễn Thọ Trường","khoa":"HĐQT","chucVu":"Thành viên Hội đồng quản trị","chucDanh":"Bác sĩ CKII"}]},{"tenKhoa":"Hồi Sức Cấp Cứu","quanSo":89,"lanhDao":[{"ma":"00050","hoTen":"Nguyễn Văn Dũng","khoa":"Hồi Sức Cấp Cứu","chucVu":"Điều dưỡng trưởng bộ phận","chucDanh":"Điều dưỡng Cao đẳng"},{"ma":"00053","hoTen":"Phạm Hải Dương","khoa":"Hồi Sức Cấp Cứu","chucVu":"Điều dưỡng trưởng bộ phận","chucDanh":"Điều dưỡng Đại học"},{"ma":"00221","hoTen":"Phạm Minh Phụng","khoa":"Hồi Sức Cấp Cứu","chucVu":"Điều dưỡng trưởng bộ phận","chucDanh":"Điều dưỡng Đại học"},{"ma":"00130","hoTen":"Lương Minh Tuấn","khoa":"Hồi Sức Cấp Cứu","chucVu":"Phó giám đốc kiêm Trưởng khoa HSCC","chucDanh":"Bác sĩ CKI"},{"ma":"00037","hoTen":"Hà Thanh Tùng","khoa":"Hồi Sức Cấp Cứu","chucVu":"Phó Giám đốc TTCC kiêm Điều dưỡng trưởng khoa","chucDanh":"Điều dưỡng Đại học"},{"ma":"00123","hoTen":"Lương Thị Minh Huệ","khoa":"Hồi Sức Cấp Cứu","chucVu":"Phó trưởng Khoa","chucDanh":"Bác sĩ CKI"},{"ma":"00193","hoTen":"Nguyễn Thị Lan Chi","khoa":"Hồi Sức Cấp Cứu","chucVu":"Phó trưởng Khoa","chucDanh":"Thạc sĩ, Bác sĩ"},{"ma":"00009","hoTen":"Nguyễn Văn Dũng","khoa":"Hồi Sức Cấp Cứu","chucVu":"Phó trưởng Khoa","chucDanh":"Bác sĩ Đa khoa"},{"ma":"00207","hoTen":"Phạm Quang Chiến","khoa":"Hồi Sức Cấp Cứu","chucVu":"Phó trưởng Khoa","chucDanh":"Bác sĩ CKI"},{"ma":"00900","hoTen":"Phan Ánh Hồng","khoa":"Hồi Sức Cấp Cứu","chucVu":"Trưởng đơn vị","chucDanh":"Bác sĩ Đa khoa"}]},{"tenKhoa":"Hùng Vương Farm","quanSo":32,"lanhDao":[{"ma":"00621","hoTen":"Nguyễn Mạnh Lai","khoa":"Hùng Vương Farm","chucVu":"Giám đốc công ty","chucDanh":"Kỹ sư nông nghiệp"},{"ma":"00606","hoTen":"Đỗ Thị Chà My","khoa":"Hùng Vương Farm","chucVu":"Kế toán trưởng công ty","chucDanh":"Kế toán đại học"},{"ma":"00049","hoTen":"Ngô Văn Đăng","khoa":"Hùng Vương Farm","chucVu":"Phó giám đốc công ty","chucDanh":"Nhân viên trồng rau"},{"ma":"01363","hoTen":"Nguyễn Quang Tùng","khoa":"Hùng Vương Farm","chucVu":"Tổ trưởng","chucDanh":"Kỹ sư lâm nghiệp"},{"ma":"00519","hoTen":"Nguyễn Văn Du","khoa":"Hùng Vương Farm","chucVu":"Tổ trưởng","chucDanh":"Nhân viên trồng rau"},{"ma":"01628","hoTen":"Hà Đình Quý","khoa":"Hùng Vương Farm","chucVu":"Tổ trưởng Tổ chăn nuôi","chucDanh":"Bác sĩ thú y"},{"ma":"00840","hoTen":"Phùng Văn Hà","khoa":"Hùng Vương Farm","chucVu":"Tổ trưởng tổ sản xuất","chucDanh":"Nhân viên trồng rau"}]},{"tenKhoa":"Khám Bệnh","quanSo":20,"lanhDao":[{"ma":"00343","hoTen":"Trần Thị Thu Phương","khoa":"Khám Bệnh","chucVu":"Điều dưỡng trưởng khoa","chucDanh":"Điều dưỡng Đại học"},{"ma":"00132","hoTen":"Lê Văn Hợi","khoa":"Khám Bệnh","chucVu":"Phó trưởng khoa","chucDanh":"Bác sĩ CK Nội Tim mạch"},{"ma":"00279","hoTen":"Lương Hải Yến","khoa":"Khám Bệnh","chucVu":"Phó trưởng Khoa","chucDanh":"Bác sĩ CKI"},{"ma":"00558","hoTen":"Trần Thị Thanh Hằng","khoa":"Khám Bệnh","chucVu":"Tổ trưởng Tổ phát triển thương mại KSK doanh nghiệp","chucDanh":"Dược sĩ Cao đẳng"},{"ma":"00871","hoTen":"Trần Đức Quyền","khoa":"Khám Bệnh","chucVu":"Trưởng đơn vị","chucDanh":"Bác sĩ CKI"},{"ma":"00243","hoTen":"Đỗ Thị Thu","khoa":"Khám Bệnh","chucVu":"Trưởng khoa","chucDanh":"Bác sĩ CKI"}]},{"tenKhoa":"Kiểm soát nhiễm khuẩn và PC bệnh tật","quanSo":52,"lanhDao":[{"ma":"00182","hoTen":"Nguyễn Thị Thanh Nhàn","khoa":"Kiểm soát nhiễm khuẩn và PC bệnh tật","chucVu":"Điều dưỡng trưởng khoa","chucDanh":"Điều dưỡng Đại học"},{"ma":"00017","hoTen":"Nguyễn Văn Đoàn","khoa":"Kiểm soát nhiễm khuẩn và PC bệnh tật","chucVu":"Phó trưởng khoa","chucDanh":"Trung cấp điện"},{"ma":"00883","hoTen":"Ngô Thị Mến","khoa":"Kiểm soát nhiễm khuẩn và PC bệnh tật","chucVu":"Tổ phó Tổ hộ lý","chucDanh":"Nhân viên hộ lý"},{"ma":"00065","hoTen":"Nguyễn Văn Lịch","khoa":"Kiểm soát nhiễm khuẩn và PC bệnh tật","chucVu":"Tổ trưởng","chucDanh":"Nhân viên hộ lý"},{"ma":"00465","hoTen":"Lâm Duy Khương","khoa":"Kiểm soát nhiễm khuẩn và PC bệnh tật","chucVu":"Trưởng khoa","chucDanh":"Thạc sĩ, Bác sĩ"}]},{"tenKhoa":"Kinh Doanh","quanSo":42,"lanhDao":[{"ma":"01044","hoTen":"Trần Thị Quỳnh Nga","khoa":"Kinh Doanh","chucVu":"Phó Trưởng Phòng","chucDanh":"Trung cấp sư phạm"},{"ma":"00313","hoTen":"Chu Lệ Quyên","khoa":"Kinh Doanh","chucVu":"Tổ trưởng Tổ quản lý phòng yêu cầu","chucDanh":"Cử nhân Quốc tế học"},{"ma":"00427","hoTen":"Nguyễn Vĩnh An","khoa":"Kinh Doanh","chucVu":"Tổ trưởng tổ truyền thông","chucDanh":"Cao đẳng Công nghệ truyền hình"},{"ma":"00560","hoTen":"Đặng Trung Kiên","khoa":"Kinh Doanh","chucVu":"Trưởng phòng","chucDanh":"Kỹ thuật viên Đại học"}]},{"tenKhoa":"Kỹ Thuật - Hạ Tầng","quanSo":27,"lanhDao":[{"ma":"00241","hoTen":"Nguyễn Tuấn Anh","khoa":"Kỹ Thuật - Hạ Tầng","chucVu":"Phó Trưởng Phòng","chucDanh":"Cử nhân kỹ thuật y sinh"},{"ma":"00258","hoTen":"Nguyễn Văn Hoan","khoa":"Kỹ Thuật - Hạ Tầng","chucVu":"Phó Trưởng Phòng","chucDanh":"Trung cấp điện"},{"ma":"00555","hoTen":"Nguyễn Văn Hoàng","khoa":"Kỹ Thuật - Hạ Tầng","chucVu":"Tổ trưởng","chucDanh":"Nhân viên kỹ thuật"},{"ma":"00220","hoTen":"Phùng Đức Hiếu","khoa":"Kỹ Thuật - Hạ Tầng","chucVu":"Tổ trưởng","chucDanh":"Kỹ sư xây dựng"},{"ma":"00106","hoTen":"Nguyễn Xuân Tình","khoa":"Kỹ Thuật - Hạ Tầng","chucVu":"Trưởng phòng","chucDanh":"Kỹ sư CNĐT"}]},{"tenKhoa":"Liên Chuyên Khoa","quanSo":48,"lanhDao":[{"ma":"00020","hoTen":"Đàm Văn Hùng","khoa":"Liên Chuyên Khoa","chucVu":"Điều dưỡng trưởng khoa","chucDanh":"Điều dưỡng Đại học"},{"ma":"00290","hoTen":"Nguyễn Văn Thắng","khoa":"Liên Chuyên Khoa","chucVu":"Phó trưởng Khoa","chucDanh":"Bác sĩ CKI"},{"ma":"00222","hoTen":"Sùng Đức Long","khoa":"Liên Chuyên Khoa","chucVu":"Phó trưởng Khoa","chucDanh":"Bác sĩ Nội trú"},{"ma":"00111","hoTen":"Hoàng Trung Đức","khoa":"Liên Chuyên Khoa","chucVu":"Trưởng khoa","chucDanh":"Bác sĩ CKI"}]},{"tenKhoa":"Ngoại Tổng Hợp","quanSo":28,"lanhDao":[{"ma":"00208","hoTen":"Trần Mạnh Giang","khoa":"Ngoại Tổng Hợp","chucVu":"Điều dưỡng trưởng khoa","chucDanh":"Điều dưỡng Đại học"},{"ma":"00060","hoTen":"Lục Việt Tiệp","khoa":"Ngoại Tổng Hợp","chucVu":"Phó trưởng Khoa","chucDanh":"Thạc sĩ, Bác sĩ"},{"ma":"00122","hoTen":"Phạm Văn Thái","khoa":"Ngoại Tổng Hợp","chucVu":"Trưởng khoa","chucDanh":"Bác sĩ CKI"}]},{"tenKhoa":"Nhi","quanSo":70,"lanhDao":[{"ma":"00142","hoTen":"Nguyễn Thị Hồng Chiêm","khoa":"Nhi","chucVu":"Điều dưỡng trưởng bộ phận","chucDanh":"Điều dưỡng Đại học"},{"ma":"00074","hoTen":"Trần Thị Hồng","khoa":"Nhi","chucVu":"Điều dưỡng trưởng khoa kiêm Phó phòng Điều dưỡng","chucDanh":"Điều dưỡng Đại học"},{"ma":"00743","hoTen":"Phạm Thị Ngân","khoa":"Nhi","chucVu":"Phó giám đốc trung tâm","chucDanh":"Bác sĩ Y học dự phòng"},{"ma":"01102","hoTen":"Lục Chí Thắng","khoa":"Nhi","chucVu":"Phó trưởng khoa","chucDanh":"Bác sĩ Nội trú"},{"ma":"00342","hoTen":"Triệu Thị Trang","khoa":"Nhi","chucVu":"Phó trưởng Khoa","chucDanh":"Bác sĩ CKI"},{"ma":"00184","hoTen":"Trần Thị Cườm","khoa":"Nhi","chucVu":"Trưởng khoa","chucDanh":"Thạc sĩ, Bác sĩ"}]},{"tenKhoa":"Nội Tổng Hợp","quanSo":50,"lanhDao":[{"ma":"00461","hoTen":"Phạm Thế Hùng","khoa":"Nội Tổng Hợp","chucVu":"Điều dưỡng trưởng bộ phận","chucDanh":"Điều dưỡng Cao đẳng"},{"ma":"00156","hoTen":"Vi Ngọc Tùng","khoa":"Nội Tổng Hợp","chucVu":"Điều dưỡng trưởng bộ phận","chucDanh":"Điều dưỡng Đại học"},{"ma":"00136","hoTen":"Nguyễn Văn Dương","khoa":"Nội Tổng Hợp","chucVu":"Điều dưỡng trưởng khoa","chucDanh":"Điều dưỡng Đại học"},{"ma":"00228","hoTen":"Hà Văn Tước","khoa":"Nội Tổng Hợp","chucVu":"Phó trưởng Khoa","chucDanh":"Bác sĩ Đa khoa"},{"ma":"01146","hoTen":"Nguyễn Thành Công","khoa":"Nội Tổng Hợp","chucVu":"Trưởng đơn vị","chucDanh":"Bác sĩ Nội trú"},{"ma":"00212","hoTen":"Lâm Ngọc Du","khoa":"Nội Tổng Hợp","chucVu":"Trưởng khoa","chucDanh":"Bác sĩ CKI"}]},{"tenKhoa":"Pháp chế","quanSo":38,"lanhDao":[{"ma":"00527","hoTen":"Nguyễn Văn Ngọc","khoa":"Pháp chế","chucVu":"Đội phó an ninh","chucDanh":"Nhân viên an ninh"},{"ma":"01051","hoTen":"Phan Văn Tuấn","khoa":"Pháp chế","chucVu":"Đội trưởng","chucDanh":"Nhân viên an ninh"},{"ma":"00236","hoTen":"Nguyễn Đức Nhưng","khoa":"Pháp chế","chucVu":"Trưởng phòng","chucDanh":"Luật sư"}]},{"tenKhoa":"Phòng Công Nghệ Thông Tin","quanSo":8,"lanhDao":[{"ma":"00268","hoTen":"Mai Trí Tuệ","khoa":"Phòng Công Nghệ Thông Tin","chucVu":"Phó Trưởng Phòng","chucDanh":"Cao đẳng tin học"},{"ma":"00088","hoTen":"Nguyễn Minh Tuyên","khoa":"Phòng Công Nghệ Thông Tin","chucVu":"Trưởng phòng","chucDanh":"Kỹ sư CNTT"}]},{"tenKhoa":"Phòng Kế hoạch Tổng Hợp","quanSo":24,"lanhDao":[{"ma":"00362","hoTen":"Ma Huyền Trang","khoa":"Phòng Kế hoạch Tổng Hợp","chucVu":"Phó Trưởng Phòng","chucDanh":"Cử nhân Quản trị nhân lực"},{"ma":"00008","hoTen":"Phan Vĩnh Khanh","khoa":"Phòng Kế hoạch Tổng Hợp","chucVu":"Phó Trưởng Phòng","chucDanh":"Y sĩ điều trị"},{"ma":"00338","hoTen":"Bùi Thị Đào","khoa":"Phòng Kế hoạch Tổng Hợp","chucVu":"Tổ trưởng","chucDanh":"Điều dưỡng trung cấp"},{"ma":"00260","hoTen":"Trần Đình Vũ","khoa":"Phòng Kế hoạch Tổng Hợp","chucVu":"Tổ trưởng","chucDanh":"Điều dưỡng Cao đẳng"},{"ma":"00345","hoTen":"Hoàng Đức Luyện","khoa":"Phòng Kế hoạch Tổng Hợp","chucVu":"Tổ trưởng Tổ NVY-HN-BHYT","chucDanh":"Kỹ sư CNTT"},{"ma":"00133","hoTen":"Ma Văn Hoàng","khoa":"Phòng Kế hoạch Tổng Hợp","chucVu":"Trưởng phòng","chucDanh":"Kỹ sư CNTT"}]},{"tenKhoa":"Phụ Sản","quanSo":46,"lanhDao":[{"ma":"00043","hoTen":"Nguyễn Thị Thanh Liễu","khoa":"Phụ Sản","chucVu":"Hộ sinh trưởng","chucDanh":"Cử nhân Điều dưỡng Sản Phụ Khoa"},{"ma":"00436","hoTen":"Tạ Anh Kiên","khoa":"Phụ Sản","chucVu":"Phó giám đốc kiêm Trưởng khoa Phụ Sản","chucDanh":"Bác sĩ CKII"},{"ma":"00150","hoTen":"Trần Công Dũng","khoa":"Phụ Sản","chucVu":"Phó trưởng Khoa","chucDanh":"Bác sĩ CKI"},{"ma":"00403","hoTen":"Trịnh Thị Hạnh","khoa":"Phụ Sản","chucVu":"Phó trưởng Khoa","chucDanh":"Bác sĩ Nội trú"}]},{"tenKhoa":"PKĐK Hùng Vương - Chân Mộng","quanSo":39,"lanhDao":[{"ma":"00330","hoTen":"Bùi Sinh Cung","khoa":"PKĐK Hùng Vương - Chân Mộng","chucVu":"Điều dưỡng trưởng phòng khám","chucDanh":"Điều dưỡng Đại học"},{"ma":"00433","hoTen":"Nguyễn Đức Huỳnh","khoa":"PKĐK Hùng Vương - Chân Mộng","chucVu":"Giám đốc phòng khám","chucDanh":"Bác sĩ Đa khoa"},{"ma":"01123","hoTen":"Nguyễn Kim Huệ","khoa":"PKĐK Hùng Vương - Chân Mộng","chucVu":"Kế toán trưởng phòng khám","chucDanh":"Kế toán đại học"},{"ma":"00744","hoTen":"Đỗ Ngọc Hoàng","khoa":"PKĐK Hùng Vương - Chân Mộng","chucVu":"Tổ trưởng","chucDanh":"Nhân viên an ninh"}]},{"tenKhoa":"PKĐK Hùng Vương - Kim Xuyên","quanSo":37,"lanhDao":[{"ma":"00069","hoTen":"Nguyễn Ngọc Thanh","khoa":"PKĐK Hùng Vương - Kim Xuyên","chucVu":"Điều dưỡng trưởng phòng khám","chucDanh":"Điều dưỡng Cao đẳng"},{"ma":"00395","hoTen":"Nguyễn Tất Thành","khoa":"PKĐK Hùng Vương - Kim Xuyên","chucVu":"Giám đốc phòng khám","chucDanh":"Bác sĩ Nội trú"},{"ma":"00991","hoTen":"Nguyễn Thị Hoài Thương","khoa":"PKĐK Hùng Vương - Kim Xuyên","chucVu":"Kế toán trưởng công ty","chucDanh":"Kế toán đại học"},{"ma":"00979","hoTen":"Phạm Việt Đức","khoa":"PKĐK Hùng Vương - Kim Xuyên","chucVu":"Phó Giám đốc chuyên môn","chucDanh":"Bác sĩ CK YHCT"},{"ma":"00813","hoTen":"Nguyễn Văn Cường","khoa":"PKĐK Hùng Vương - Kim Xuyên","chucVu":"Tổ trưởng","chucDanh":"Nhân viên an ninh"}]},{"tenKhoa":"PKĐK Hùng Vương - Sơn Dương","quanSo":48,"lanhDao":[{"ma":"00034","hoTen":"Nguyễn Thị Hằng","khoa":"PKĐK Hùng Vương - Sơn Dương","chucVu":"Điều dưỡng trưởng phòng khám","chucDanh":"Điều dưỡng Cao đẳng"},{"ma":"01134","hoTen":"Nguyễn Văn Thiết","khoa":"PKĐK Hùng Vương - Sơn Dương","chucVu":"Giám đốc phòng khám","chucDanh":"Bác sĩ CKI"},{"ma":"00075","hoTen":"Trần Minh Sơn Tùng","khoa":"PKĐK Hùng Vương - Sơn Dương","chucVu":"Giám đốc phòng khám","chucDanh":"Kế toán đại học"},{"ma":"00787","hoTen":"Nguyễn Thị Hồng Diệp","khoa":"PKĐK Hùng Vương - Sơn Dương","chucVu":"Kế toán trưởng phòng khám","chucDanh":"Kế toán đại học"},{"ma":"00485","hoTen":"Nguyễn Văn Anh","khoa":"PKĐK Hùng Vương - Sơn Dương","chucVu":"Tổ trưởng","chucDanh":"Nhân viên an ninh"}]},{"tenKhoa":"PKĐK Hùng Vương - Thanh Ba","quanSo":37,"lanhDao":[{"ma":"00334","hoTen":"Bùi Trọng Toàn","khoa":"PKĐK Hùng Vương - Thanh Ba","chucVu":"Điều dưỡng trưởng phòng khám","chucDanh":"Điều dưỡng Cao đẳng"},{"ma":"01641","hoTen":"Phạm Thị Thúy Nga","khoa":"PKĐK Hùng Vương - Thanh Ba","chucVu":"Kế toán trưởng phòng khám","chucDanh":"Kế toán đại học"},{"ma":"01055","hoTen":"Lê Ngọc Dung","khoa":"PKĐK Hùng Vương - Thanh Ba","chucVu":"Phó GĐ chuyên môn PK","chucDanh":"Bác sĩ CK Nhi"},{"ma":"00538","hoTen":"Bùi Thị Phấn","khoa":"PKĐK Hùng Vương - Thanh Ba","chucVu":"Phó trưởng Khoa","chucDanh":"Bác sĩ Nội trú"},{"ma":"01667","hoTen":"Bùi Hồng Sơn","khoa":"PKĐK Hùng Vương - Thanh Ba","chucVu":"Tổ trưởng","chucDanh":"Nhân viên an ninh"}]},{"tenKhoa":"Siêu Thị Hùng Vương Mart","quanSo":14,"lanhDao":[{"ma":"00777","hoTen":"Nguyễn Thị Ngọc Ánh","khoa":"Siêu Thị Hùng Vương Mart","chucVu":"Kế toán trưởng công ty","chucDanh":"Kế toán đại học"}]},{"tenKhoa":"Tài chính","quanSo":17,"lanhDao":[{"ma":"00257","hoTen":"Nguyễn Thành Long","khoa":"Tài chính","chucVu":"Phó Trưởng Phòng","chucDanh":"Kế toán đại học"},{"ma":"01071","hoTen":"Vũ Ngọc Duy","khoa":"Tài chính","chucVu":"Phó Trưởng Phòng","chucDanh":"Kế toán đại học"},{"ma":"00149","hoTen":"Phạm Thị Lan Hương","khoa":"Tài chính","chucVu":"Trưởng Ban","chucDanh":"Kế toán đại học"},{"ma":"00107","hoTen":"Nguyễn Thị Thanh Nhàn","khoa":"Tài chính","chucVu":"Trưởng phòng kiêm kế toán trưởng","chucDanh":"Kế toán đại học"}]},{"tenKhoa":"Tim Mạch","quanSo":31,"lanhDao":[{"ma":"00409","hoTen":"Nguyễn Duy Hùng","khoa":"Tim Mạch","chucVu":"Điều dưỡng trưởng khoa","chucDanh":"Điều dưỡng Đại học"},{"ma":"00449","hoTen":"Lưu Thanh Hùng","khoa":"Tim Mạch","chucVu":"Phó trưởng Khoa","chucDanh":"Thạc sĩ, Bác sĩ"},{"ma":"01511","hoTen":"Phan Nhật Minh","khoa":"Tim Mạch","chucVu":"Phó Trưởng Phòng","chucDanh":"Bác sĩ Nội trú"},{"ma":"00858","hoTen":"Piter Martinez Benitez","khoa":"Tim Mạch","chucVu":"Trưởng khoa","chucDanh":"Bác sĩ CKI"}]},{"tenKhoa":"Trung tâm cấp cứu 115","quanSo":25,"lanhDao":[{"ma":"00170","hoTen":"Lê Đức Dũng","khoa":"Trung tâm cấp cứu 115","chucVu":"Điều dưỡng trưởng bộ phận","chucDanh":"Điều dưỡng Cao đẳng"},{"ma":"00396","hoTen":"Phùng Chí Nhân","khoa":"Trung tâm cấp cứu 115","chucVu":"Giám đốc Trung tâm cấp cứu 115","chucDanh":"Thạc sĩ, Bác sĩ"},{"ma":"00266","hoTen":"Bùi Đức Dũng","khoa":"Trung tâm cấp cứu 115","chucVu":"Phó giám đốc trung tâm 115","chucDanh":"Bác sĩ CKI"}]},{"tenKhoa":"Trung tâm mua sắm tập trung","quanSo":11,"lanhDao":[{"ma":"00230","hoTen":"Phạm Đức Hân","khoa":"Trung tâm mua sắm tập trung","chucVu":"Giám đốc Trung tâm","chucDanh":"Thạc sĩ - Dược sĩ"},{"ma":"00231","hoTen":"Hà Thị Vân Thanh","khoa":"Trung tâm mua sắm tập trung","chucVu":"Phó giám đốc Trung tâm mua sắm tập trung","chucDanh":"Kế toán đại học"},{"ma":"00281","hoTen":"Phạm Thị Hải Yến","khoa":"Trung tâm mua sắm tập trung","chucVu":"Phó giám đốc Trung tâm mua sắm tập trung","chucDanh":"cử nhân sư phạm"}]},{"tenKhoa":"Ung Bướu và Chăm sóc giảm nhẹ","quanSo":26,"lanhDao":[{"ma":"00061","hoTen":"Nguyễn Văn Quân","khoa":"Ung Bướu và Chăm sóc giảm nhẹ","chucVu":"Điều dưỡng trưởng khoa","chucDanh":"Điều dưỡng Đại học"},{"ma":"00253","hoTen":"Đinh Xuân Tuyên","khoa":"Ung Bướu và Chăm sóc giảm nhẹ","chucVu":"Phó trưởng Khoa","chucDanh":"Bác sĩ CKI"},{"ma":"00423","hoTen":"Nguyễn Thị Hoa","khoa":"Ung Bướu và Chăm sóc giảm nhẹ","chucVu":"Phó trưởng Khoa","chucDanh":"Thạc sĩ, Bác sĩ"},{"ma":"00644","hoTen":"Nghiêm Xuân Việt","khoa":"Ung Bướu và Chăm sóc giảm nhẹ","chucVu":"Trưởng khoa","chucDanh":"Bác sĩ CKI"}]},{"tenKhoa":"Xét Nghiệm","quanSo":30,"lanhDao":[{"ma":"00695","hoTen":"Nguyễn Quang Trường","khoa":"Xét Nghiệm","chucVu":"Kỹ thuật viên trưởng khoa","chucDanh":"Kỹ thuật viên Đại học"},{"ma":"01013","hoTen":"Nguyễn Trung Kiên","khoa":"Xét Nghiệm","chucVu":"Phó trưởng Khoa","chucDanh":"Kỹ thuật viên Đại học"},{"ma":"00134","hoTen":"Trần Thị Khanh","khoa":"Xét Nghiệm","chucVu":"Phó trưởng Khoa","chucDanh":"Kỹ thuật viên Đại học"},{"ma":"00412","hoTen":"Nguyễn Thị Thu Hà","khoa":"Xét Nghiệm","chucVu":"Trưởng khoa","chucDanh":"Bác sĩ Giải phẫu bệnh cơ bản"}]},{"tenKhoa":"YHCT - PHCN","quanSo":41,"lanhDao":[{"ma":"00086","hoTen":"Trịnh Thị Hồng Nhung","khoa":"YHCT - PHCN","chucVu":"Điều dưỡng trưởng khoa","chucDanh":"Điều dưỡng Đại học"},{"ma":"00462","hoTen":"Nguyễn Thị Minh Hải","khoa":"YHCT - PHCN","chucVu":"Kỹ thuật viên trưởng bộ phận","chucDanh":"Kỹ thuật viên Đại học"},{"ma":"00948","hoTen":"Nguyễn Đức Anh","khoa":"YHCT - PHCN","chucVu":"Phó chủ nhiệm CLB văn thể","chucDanh":"Điều dưỡng Đại học"},{"ma":"00477","hoTen":"Quách Nguyên Hải","khoa":"YHCT - PHCN","chucVu":"Phó trưởng Khoa","chucDanh":"Bác sĩ CK YHCT"},{"ma":"00306","hoTen":"Phùng Đức Đạt","khoa":"YHCT - PHCN","chucVu":"Trưởng khoa","chucDanh":"Bác sĩ Nội trú"}]}];
@@ -1480,6 +1494,8 @@
     let summaryList = [];
     let bgdComments = [];
     let bgdReviews = [];
+    let closedLeaders = [];
+    let bgdViewMode = 'minutes';
     let selectedBgdPrintIdx = 0;
     let bgdParticipants = [
       { label: "BSCKII. Đặng Thanh Hải – Giám đốc Bệnh viện (Chủ trì)", checked: true },
@@ -1506,7 +1522,9 @@
       initMinutesDate();
       loadLocalResponses();
       loadLocalBgdReviews();
+      loadClosedLeaders();
       recomputeSummaries();
+      populateDepartmentSelects();
 
       // Hỗ trợ URL params (?khoa=...&lanhdao=...) khi nhân viên quét mã QR
       const params = new URLSearchParams(window.location.search);
@@ -1592,10 +1610,10 @@
       if (tabName === 'dashboard') renderDashboard();
       if (tabName === 'minutes') onMinutesDeptChange();
       if (tabName === 'bgd') {
-        renderBgdParticipantsChecks();
         onBgdDeptChange();
         renderBgdReviewsTable();
-        renderBgdMinutesPreview();
+        renderClosedLeadersPanel();
+        renderBgdFinalReport();
       }
     }
 
@@ -1676,12 +1694,24 @@
       document.getElementById('custom-leader-box').style.display = 'none';
 
       const found = DEPARTMENTS.find(d => d.tenKhoa === khoa);
+      let openCount = 0;
+      let closedCount = 0;
       if (found && found.lanhDao.length > 0) {
         found.lanhDao.forEach(l => {
+          if (isLeaderClosed(khoa, l.hoTen)) {
+            closedCount++;
+            return;
+          }
+          openCount++;
           const opt = new Option(l.hoTen + ' — ' + l.chucVu, l.hoTen);
           opt.dataset.chucVu = l.chucVu;
           selL.add(opt);
         });
+      }
+      if (khoa && closedCount > 0 && openCount === 0) {
+        const noteOpt = new Option(`(Tất cả ${closedCount} lãnh đạo trong danh sách đã chốt biên bản — đã đóng KS)`, '');
+        noteOpt.disabled = true;
+        selL.add(noteOpt);
       }
       selL.add(new Option('+ Nhập tên lãnh đạo khác (chưa có trong danh sách)...', '__CUSTOM__'));
     }
@@ -1792,6 +1822,10 @@
       if (!hoTen) {
         showToast("Vui lòng chọn hoặc nhập họ tên người được đánh giá!");
         document.getElementById('sel-leader').focus();
+        return;
+      }
+      if (isLeaderClosed(khoa, hoTen)) {
+        showToast(`Lãnh đạo ${hoTen} (${khoa}) đã chốt biên bản bổ nhiệm đợt này và đã đóng khảo sát!`);
         return;
       }
 
@@ -1912,6 +1946,9 @@
         const resp = await fetch(url);
         const data = await resp.json();
         if (data && data.status === 'success') {
+          if (Array.isArray(data.closedLeaders)) {
+            mergeClosedLeaders(data.closedLeaders);
+          }
           if (data.departments && data.departments.length > 0) {
             DEPARTMENTS = data.departments;
             populateDepartmentSelects();
@@ -2012,7 +2049,9 @@
 
     function renderDashboard() {
       const filterKhoa = document.getElementById('dash-filter-khoa').value || 'ALL';
-      const rows = filterKhoa === 'ALL' ? summaryList : summaryList.filter(s => s.khoa === filterKhoa);
+      const hideClosed = document.getElementById('dash-hide-closed')?.checked || false;
+      let rows = filterKhoa === 'ALL' ? summaryList : summaryList.filter(s => s.khoa === filterKhoa);
+      if (hideClosed) rows = rows.filter(r => !isLeaderClosed(r.khoa, r.hoTenLanhDao));
 
       const totalPhieu = rows.reduce((acc, r) => acc + r.soPhieuHopLe, 0);
       const countLd = rows.length;
@@ -2043,7 +2082,7 @@
           <tr>
             <td>${i + 1}</td>
             <td class="left" style="font-weight:600;">${r.khoa}</td>
-            <td class="left" style="font-weight:700; color:var(--hv-navy);">${r.hoTenLanhDao}</td>
+            <td class="left" style="font-weight:700; color:var(--hv-navy);">${r.hoTenLanhDao}${isLeaderClosed(r.khoa, r.hoTenLanhDao) ? ' <span class="badge badge-closed" style="margin-left:4px; font-size:0.7rem;">Đã chốt</span>' : ''}</td>
             <td class="left" style="color:var(--hv-text-sub);">${r.chucVu || '—'}</td>
             <td style="font-weight:700;">${r.soPhieuHopLe}</td>
             ${r.avgCriteria.map(v => `<td>${v}</td>`).join('')}
@@ -2156,15 +2195,232 @@
       document.getElementById('min-year').value = yyyy;
       const bgdDate = document.getElementById('bgd-meet-date');
       if (bgdDate) bgdDate.value = dd + '/' + mm + '/' + yyyy;
+      const repDate = document.getElementById('rep-date');
+      if (repDate) repDate.value = dd + '/' + mm + '/' + yyyy;
+      const repEnd = document.getElementById('rep-end-date');
+      if (repEnd) repEnd.value = dd + '/' + mm + '/' + yyyy;
     }
 
     function printSheet(mode) {
-      if (mode === 'bgd') {
-        document.body.classList.add('print-bgd');
-      } else {
-        document.body.classList.remove('print-bgd');
+      document.body.classList.remove('print-bgd-report');
+      if (mode === 'bgd_report') {
+        document.body.classList.add('print-bgd-report');
       }
       window.print();
+    }
+
+    // =========================================================================
+    // QUẢN LÝ NGẮT / ĐÓNG LÃNH ĐẠO ĐÃ CHỐT BIÊN BẢN (CHỐNG TRÙNG ĐỢT SAU)
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normName(s) {
+      return String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    }
+
+    function leaderKey(khoa, hoTen) {
+      return normName(khoa) + '||' + normName(hoTen);
+    }
+
+    function isLeaderClosed(khoa, hoTen) {
+      const k = leaderKey(khoa, hoTen);
+      return closedLeaders.some(c => leaderKey(c.khoa, c.hoTenLanhDao) === k);
+    }
+
+    function loadClosedLeaders() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY_CLOSED);
+        closedLeaders = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(closedLeaders)) closedLeaders = [];
+      } catch (e) {
+        closedLeaders = [];
+      }
+    }
+
+    function saveClosedLeaders() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CLOSED, JSON.stringify(closedLeaders));
+      } catch (e) {}
+    }
+
+    function mergeClosedLeaders(cloudList) {
+      let changed = false;
+      cloudList.forEach(item => {
+        if (!item || !item.khoa || !item.hoTenLanhDao) return;
+        const k = leaderKey(item.khoa, item.hoTenLanhDao);
+        const existingIdx = closedLeaders.findIndex(c => leaderKey(c.khoa, c.hoTenLanhDao) === k);
+        if (existingIdx < 0 && item.trangThai !== 'Mở') {
+          closedLeaders.push({
+            khoa: item.khoa,
+            hoTenLanhDao: item.hoTenLanhDao,
+            chucVu: item.chucVu || '',
+            closedAt: item.closedAt || '',
+            ghiChu: item.ghiChu || ''
+          });
+          changed = true;
+        }
+      });
+      if (changed) saveClosedLeaders();
+    }
+
+    async function syncClosedLeadersToCloud(items, closedFlag) {
+      const gasUrl = getGasUrl();
+      if (!gasUrl || !items || items.length === 0) return false;
+      try {
+        const resp = await fetch(gasUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'setClosedLeaders',
+            closed: closedFlag,
+            leaders: items.map(it => ({
+              khoa: it.khoa,
+              hoTenLanhDao: it.hoTenLanhDao,
+              chucVu: it.chucVu || '',
+              ghiChu: it.ghiChu || 'Đã chốt biên bản bổ nhiệm'
+            }))
+          })
+        });
+        const js = await resp.json();
+        return js && js.status === 'success';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    async function setLeaderClosed(khoa, hoTen, chucVu, closedFlag, note) {
+      const k = leaderKey(khoa, hoTen);
+      const nowStr = new Date().toLocaleString('vi-VN');
+      if (closedFlag) {
+        const rec = {
+          khoa,
+          hoTenLanhDao: hoTen,
+          chucVu: chucVu || '',
+          closedAt: nowStr,
+          ghiChu: note || 'Đã chốt biên bản bổ nhiệm'
+        };
+        const idx = closedLeaders.findIndex(c => leaderKey(c.khoa, c.hoTenLanhDao) === k);
+        if (idx >= 0) closedLeaders[idx] = rec;
+        else closedLeaders.push(rec);
+        await syncClosedLeadersToCloud([rec], true);
+      } else {
+        closedLeaders = closedLeaders.filter(c => leaderKey(c.khoa, c.hoTenLanhDao) !== k);
+        await syncClosedLeadersToCloud([{ khoa, hoTenLanhDao: hoTen, chucVu }], false);
+      }
+      saveClosedLeaders();
+      onDeptChange();
+      renderDashboard();
+      renderBgdReviewsTable();
+      renderClosedLeadersPanel();
+      renderBgdFinalReport();
+    }
+
+    async function toggleLeaderClosed(khoa, hoTen, chucVu) {
+      const currentlyClosed = isLeaderClosed(khoa, hoTen);
+      await setLeaderClosed(khoa, hoTen, chucVu, !currentlyClosed);
+      showToast(!currentlyClosed
+        ? `Đã đóng khảo sát: ${hoTen} (${khoa}). Lần sau khảo sát sẽ không bị trùng.`
+        : `Đã mở lại khảo sát cho: ${hoTen} (${khoa}).`);
+    }
+
+    async function closeAllFinalizedLeaders() {
+      if (bgdReviews.length === 0) {
+        showToast("Chưa có lãnh đạo nào được lưu kết luận BGĐ để đóng!");
+        return;
+      }
+      const toClose = [];
+      const nowStr = new Date().toLocaleString('vi-VN');
+      bgdReviews.forEach(r => {
+        if (!isLeaderClosed(r.khoa, r.hoTenLanhDao)) {
+          const rec = {
+            khoa: r.khoa,
+            hoTenLanhDao: r.hoTenLanhDao,
+            chucVu: r.chucVu || '',
+            closedAt: nowStr,
+            ghiChu: r.ketLuan || 'Đã chốt biên bản BGĐ'
+          };
+          closedLeaders.push(rec);
+          toClose.push(rec);
+        }
+      });
+      if (toClose.length === 0) {
+        showToast("Tất cả lãnh đạo trong danh sách BGĐ đã được đóng khảo sát từ trước.");
+        return;
+      }
+      saveClosedLeaders();
+      await syncClosedLeadersToCloud(toClose, true);
+      onDeptChange();
+      renderDashboard();
+      renderBgdReviewsTable();
+      renderClosedLeadersPanel();
+      renderBgdFinalReport();
+      showToast(`Đã chốt & đóng khảo sát cho ${toClose.length} lãnh đạo!`);
+    }
+
+    async function closeAllInCurrentReport() {
+      const rows = getReportDataset();
+      if (rows.length === 0) {
+        showToast("Báo cáo hiện chưa có lãnh đạo nào để đóng!");
+        return;
+      }
+      const toClose = [];
+      const nowStr = new Date().toLocaleString('vi-VN');
+      rows.forEach(r => {
+        if (!isLeaderClosed(r.khoa, r.hoTenLanhDao)) {
+          const rec = {
+            khoa: r.khoa,
+            hoTenLanhDao: r.hoTenLanhDao,
+            chucVu: r.chucVu || '',
+            closedAt: nowStr,
+            ghiChu: 'Đã chốt Báo cáo tín nhiệm 2026'
+          };
+          closedLeaders.push(rec);
+          toClose.push(rec);
+        }
+      });
+      if (toClose.length === 0) {
+        showToast("Tất cả lãnh đạo trong báo cáo này đều đã được đóng khảo sát.");
+        return;
+      }
+      saveClosedLeaders();
+      await syncClosedLeadersToCloud(toClose, true);
+      onDeptChange();
+      renderDashboard();
+      renderBgdReviewsTable();
+      renderClosedLeadersPanel();
+      renderBgdFinalReport();
+      showToast(`Đã ngắt/đóng khảo sát cho ${toClose.length} lãnh đạo trong báo cáo 2026!`);
+    }
+
+    function renderClosedLeadersPanel() {
+      const listEl = document.getElementById('bgd-closed-list');
+      const countEl = document.getElementById('bgd-closed-count');
+      if (!listEl || !countEl) return;
+      countEl.textContent = `${closedLeaders.length} lãnh đạo đã đóng`;
+      if (closedLeaders.length === 0) {
+        listEl.innerHTML = '<span>Chưa có lãnh đạo nào bị đóng khảo sát. Khi lưu kết luận BGĐ hoặc bấm "Chốt & đóng tất cả", họ sẽ được ẩn khỏi phiếu khảo sát đợt sau.</span>';
+        return;
+      }
+      listEl.innerHTML = closedLeaders.map((c, idx) => `
+        <span style="display:inline-flex; align-items:center; gap:6px; background:#fff; border:1px solid #CBD5E1; border-radius:999px; padding:4px 10px; color:var(--hv-navy); font-weight:600;">
+          <span>${escapeHtml(c.hoTenLanhDao)} <span style="color:var(--hv-muted); font-weight:400;">(${escapeHtml(c.khoa)})</span></span>
+          <button type="button" title="Mở lại khảo sát" onclick="reopenLeaderByIdx(${idx})" style="border:none; background:#FEE2E2; color:#B91C1C; border-radius:999px; width:18px; height:18px; line-height:16px; cursor:pointer; font-weight:700; font-size:11px;">×</button>
+        </span>
+      `).join('');
+    }
+
+    async function reopenLeaderByIdx(idx) {
+      const c = closedLeaders[idx];
+      if (!c) return;
+      await setLeaderClosed(c.khoa, c.hoTenLanhDao, c.chucVu, false);
+      showToast(`Đã mở lại khảo sát cho: ${c.hoTenLanhDao} (${c.khoa}).`);
     }
 
     // =========================================================================
@@ -2198,6 +2454,9 @@
         const resp = await fetch(url + sep + 'mode=bgd&pin=' + encodeURIComponent(activeBgdPin));
         const data = await resp.json();
         if (data && data.status === 'success') {
+          if (Array.isArray(data.closedLeaders)) {
+            mergeClosedLeaders(data.closedLeaders);
+          }
           if (data.departments && data.departments.length > 0) {
             DEPARTMENTS = data.departments;
             populateDepartmentSelects();
@@ -2211,7 +2470,8 @@
           }
           onBgdDeptChange();
           renderBgdReviewsTable();
-          renderBgdMinutesPreview();
+          renderClosedLeadersPanel();
+          renderBgdFinalReport();
           if (!silent) showToast("Đã đồng bộ dữ liệu xét duyệt Ban Giám đốc.");
         }
       } catch (e) {
@@ -2378,12 +2638,20 @@
         selectedBgdPrintIdx = bgdReviews.length - 1;
       }
       saveLocalBgdReviews();
+      const shouldClose = document.getElementById('bgd-auto-close')?.checked;
+      if (shouldClose) {
+        await setLeaderClosed(khoa, hoTen, chucVu, true, rec.ketLuan);
+      } else {
+        renderBgdReviewsTable();
+        renderClosedLeadersPanel();
+      }
       renderBgdReviewsTable();
-      renderBgdMinutesPreview();
+      renderClosedLeadersPanel();
+      renderBgdFinalReport();
 
       btn.disabled = false;
       btn.textContent = "Lưu Kết Luận Ban Giám Đốc";
-      showToast(savedCloud ? "Đã lưu kết luận Ban Giám đốc lên Google Sheets." : "Đã lưu kết luận Ban Giám đốc vào danh sách.");
+      showToast((savedCloud ? "Đã lưu kết luận BGĐ lên Google Sheets" : "Đã lưu kết luận BGĐ") + (shouldClose ? " và đã đóng khảo sát người này." : "."));
     }
 
     function editBgdReview(idx) {
@@ -2430,22 +2698,27 @@
       }
       const tbody = document.getElementById('bgd-reviews-tbody');
       if (bgdReviews.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" style="padding:20px; color:#64748B;">Chưa có lãnh đạo nào được Ban Giám đốc lưu kết luận xét duyệt.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" style="padding:20px; color:#64748B;">Chưa có lãnh đạo nào được Ban Giám đốc lưu kết luận xét duyệt.</td></tr>';
         return;
       }
       tbody.innerHTML = bgdReviews.map((r, i) => {
         const cls = r.ketLuan.includes('chính thức') ? 'badge-xs' : (r.ketLuan.includes('Thử thách') ? 'badge-tb' : 'badge-yk');
+        const closed = isLeaderClosed(r.khoa, r.hoTenLanhDao);
+        const safeKhoa = escapeHtml(r.khoa).replace(/'/g, "\\'");
+        const safeName = escapeHtml(r.hoTenLanhDao).replace(/'/g, "\\'");
+        const safePos = escapeHtml(r.chucVu || '').replace(/'/g, "\\'");
         return `
           <tr>
             <td>${i + 1}</td>
-            <td class="left" style="font-weight:600;">${r.khoa}</td>
-            <td class="left" style="font-weight:700; color:var(--hv-navy);">${r.hoTenLanhDao}</td>
-            <td><strong>${r.diemKhaoSat}</strong></td>
+            <td class="left" style="font-weight:600;">${escapeHtml(r.khoa)}</td>
+            <td class="left" style="font-weight:700; color:var(--hv-navy);">${escapeHtml(r.hoTenLanhDao)}</td>
+            <td><strong>${escapeHtml(r.diemKhaoSat)}</strong></td>
             <td>${r.phieuDongY} / ${r.phieuKhongDongY}</td>
-            <td><span class="badge ${cls}">${r.ketLuan}</span></td>
-            <td class="left">${r.ghiChu || '—'}</td>
+            <td><span class="badge ${cls}">${escapeHtml(r.ketLuan)}</span></td>
+            <td>${closed ? '<span class="badge badge-closed">Đã đóng KS</span>' : '<span class="badge badge-kt">Đang mở</span>'}</td>
+            <td class="left">${escapeHtml(r.ghiChu || '—')}</td>
             <td style="white-space:nowrap;">
-              <button class="btn btn-primary btn-sm" style="padding:4px 9px; font-size:0.76rem;" onclick="printBgdPerson(${i})">In</button>
+              <button class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:0.76rem;" onclick="toggleLeaderClosed('${safeKhoa}','${safeName}','${safePos}')">${closed ? 'Mở lại' : 'Đóng KS'}</button>
               <button class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:0.76rem;" onclick="editBgdReview(${i})">Sửa</button>
               <button class="btn btn-outline btn-sm" style="padding:4px 8px; font-size:0.76rem; color:var(--hv-red);" onclick="removeBgdReview(${i})">Xóa</button>
             </td>
@@ -2455,80 +2728,270 @@
     }
 
     function renderBgdMinutesPreview() {
-      const fullDate = (document.getElementById('bgd-meet-date').value || '28/12/2026').trim();
-      const parts = fullDate.split('/');
-      document.getElementById('bp-d').textContent = parts[0] || '...';
-      document.getElementById('bp-m').textContent = parts[1] || '...';
-      document.getElementById('bp-y').textContent = parts[2] || '2026';
-      document.getElementById('bp-full-date').textContent = fullDate;
-      document.getElementById('bp-time').textContent = document.getElementById('bgd-meet-time').value || '14 giờ 00 phút';
-
-      const selectedP = bgdParticipants.filter(p => p.checked);
-      const pListEl = document.getElementById('bp-participants-list');
-      if (selectedP.length === 0) {
-        pListEl.innerHTML = '<li>(Chưa chọn thành phần dự họp)</li>';
-      } else {
-        pListEl.innerHTML = selectedP.map((p, idx) => `<li>${idx + 1}. ${p.label}.</li>`).join('');
-      }
-
-      const tbody = document.getElementById('bp-tbody');
-      const ghiChuEl = document.getElementById('bp-ghichu-line');
-      if (bgdReviews.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="c" style="font-style:italic; padding:10pt;">(Lưu kết luận Ban Giám đốc ở biểu mẫu phía trên để hiển thị vào Biên bản họp)</td></tr>';
-        if (ghiChuEl) ghiChuEl.innerHTML = '';
-        return;
-      }
-      const r = bgdReviews[selectedBgdPrintIdx] || bgdReviews[0];
-      const klText = '<strong>' + r.ketLuan + '</strong>' + (r.trinhHDTV && r.trinhHDTV.startsWith('Có') ? '<br/><span style="font-size:10.5pt;">(Trình HĐTV phê duyệt)</span>' : '');
-      tbody.innerHTML = `
-        <tr>
-          <td class="l" style="padding:7pt 6pt;"><strong>${r.hoTenLanhDao.toUpperCase()}</strong></td>
-          <td class="l" style="padding:7pt 6pt;">${r.chucVu ? r.chucVu + '<br/>' : ''}${r.khoa}</td>
-          <td class="c" style="padding:7pt 6pt;"><strong>${r.diemKhaoSat}</strong><br/>${r.xepLoai}</td>
-          <td class="c" style="padding:7pt 6pt;"><strong>${r.phieuDongY} / ${r.phieuKhongDongY}</strong></td>
-          <td class="c" style="padding:7pt 6pt;">${klText}</td>
-        </tr>
-      `;
-      if (ghiChuEl) {
-        ghiChuEl.innerHTML = r.ghiChu
-          ? '<strong>Yêu cầu khắc phục / Ghi chú:</strong> ' + r.ghiChu
-          : '';
-      }
+      renderBgdFinalReport();
     }
 
-    function exportBgdWord() {
-      const r = bgdReviews[selectedBgdPrintIdx] || bgdReviews[0];
-      const suffix = r ? ('_' + r.hoTenLanhDao.replace(/\s+/g, '_')) : '';
-      const content = document.getElementById('bgd-minutes-paper').innerHTML;
+    // =========================================================================
+    // BÁO CÁO TỔNG HỢP KẾT QUẢ BỎ PHIẾU TÍN NHIỆM LÃNH ĐẠO 2026 (TỪ DOCX)
+    // =========================================================================
+    function getReportDataset() {
+      const scope = document.getElementById('rep-scope')?.value || 'ALL_DATA';
+      let list = summaryList.filter(s => s.soPhieuHopLe > 0);
+      if (scope === 'ONLY_CLOSED') {
+        list = list.filter(s => isLeaderClosed(s.khoa, s.hoTenLanhDao));
+      } else if (scope === 'ONLY_BGD_REVIEWED') {
+        list = list.filter(s => bgdReviews.some(b => leaderKey(b.khoa, b.hoTenLanhDao) === leaderKey(s.khoa, s.hoTenLanhDao)));
+      }
+      return list;
+    }
+
+    function autoProposalForLeader(s) {
+      const rev = bgdReviews.find(b => leaderKey(b.khoa, b.hoTenLanhDao) === leaderKey(s.khoa, s.hoTenLanhDao));
+      if (rev && rev.ketLuan) return rev.ketLuan;
+      if (s.canhBaoTrongYeu && s.canhBaoTrongYeu.length > 0 && s.tongDiemTB < 80) {
+        return 'Phỏng vấn giải trình, theo dõi TC trọng yếu';
+      }
+      if (s.tongDiemTB >= 90) return 'Tái bổ nhiệm chính thức; quy hoạch nguồn';
+      if (s.tongDiemTB >= 80) return 'Tái bổ nhiệm chính thức';
+      if (s.tongDiemTB >= 75) return 'Xem xét tái BN kèm khắc phục TC < 7,0';
+      if (s.tongDiemTB >= 50) return 'Phỏng vấn giải trình / thử thách 06 tháng';
+      return 'Không tái bổ nhiệm';
+    }
+
+    function getVerbatimCommentsForLeader(khoa, hoTen) {
+      const k = leaderKey(khoa, hoTen);
+      const fromCloud = bgdComments.filter(c => leaderKey(c.khoa, c.hoTenLanhDao) === k && String(c.noiDung || '').trim() !== '');
+      if (fromCloud.length > 0) return fromCloud.map(c => String(c.noiDung).trim());
+      const sum = summaryList.find(s => leaderKey(s.khoa, s.hoTenLanhDao) === k);
+      if (sum && sum.yKienList && sum.yKienList.length > 0) {
+        return sum.yKienList.map(c => String(c.noiDung).trim()).filter(Boolean);
+      }
+      return [];
+    }
+
+    function groupIdenticalComments(comments) {
+      const map = new Map();
+      comments.forEach(txt => {
+        const key = txt.trim();
+        if (!key) return;
+        map.set(key, (map.get(key) || 0) + 1);
+      });
+      return Array.from(map.entries()).map(([text, count]) => ({ text, count }));
+    }
+
+    function renderBgdFinalReport() {
+      const target = document.getElementById('bgd-final-report-content');
+      if (!target) return;
+
+      const rows = getReportDataset();
+      const deptSet = new Set(rows.map(r => r.khoa));
+      const numDepts = deptSet.size;
+      const numLeaders = rows.length;
+      const totalValid = rows.reduce((a, r) => a + r.soPhieuHopLe, 0);
+      const totalInvalid = rows.reduce((a, r) => a + r.soPhieuKhongHopLe, 0);
+      const totalCollected = totalValid + totalInvalid;
+      const phatInput = document.getElementById('rep-phat')?.value;
+      const totalIssued = phatInput && Number(phatInput) > 0 ? Number(phatInput) : totalCollected;
+      const participationPct = totalIssued > 0 ? ((totalCollected / totalIssued) * 100).toFixed(1).replace('.', ',') : '0';
+
+      const soBC = (document.getElementById('rep-so')?.value || '').trim();
+      const soDisplay = soBC ? escapeHtml(soBC) : '......';
+      const repDate = (document.getElementById('rep-date')?.value || '').trim();
+      const dParts = repDate.split('/');
+      const rDay = dParts[0] || '...';
+      const rMonth = dParts[1] || '...';
+      const rYear = dParts[2] || '2026';
+      const startDate = (document.getElementById('rep-start-date')?.value || '[ngày bắt đầu]').trim();
+      const endDate = (document.getElementById('rep-end-date')?.value || '[ngày kết thúc]').trim();
+      const signer = (document.getElementById('rep-signer')?.value || 'Ma Văn Hoàng').trim();
+
+      const cXS = rows.filter(r => r.tongDiemTB >= 90).length;
+      const cKT = rows.filter(r => r.tongDiemTB >= 80 && r.tongDiemTB < 90).length;
+      const cTB75 = rows.filter(r => r.tongDiemTB >= 75 && r.tongDiemTB < 80).length;
+      const cTB50 = rows.filter(r => r.tongDiemTB >= 50 && r.tongDiemTB < 75).length;
+      const cTB = cTB75 + cTB50;
+      const cYK = rows.filter(r => r.tongDiemTB < 50).length;
+      const cWarn = rows.filter(r => r.tongDiemTB < 75 || (r.canhBaoTrongYeu && r.canhBaoTrongYeu.length > 0)).length;
+
+      const pct = (n) => numLeaders > 0 ? ((n / numLeaders) * 100).toFixed(1).replace('.', ',') : '0';
+
+      const tableRowsHtml = rows.length === 0
+        ? `<tr><td colspan="7" class="c" style="font-style:italic; padding:10pt;">Chưa có dữ liệu khảo sát phù hợp phạm vi đã chọn.</td></tr>`
+        : rows.map((r, i) => `
+            <tr>
+              <td class="c">${i + 1}</td>
+              <td class="l">${escapeHtml(r.khoa)}</td>
+              <td class="l"><strong>${escapeHtml(r.hoTenLanhDao)}</strong>${r.chucVu ? '<br/>' + escapeHtml(r.chucVu) : ''}</td>
+              <td class="c">${r.soPhieuHopLe}</td>
+              <td class="c"><strong>${String(r.tongDiemTB).replace('.', ',')}</strong></td>
+              <td class="c">${escapeHtml(r.xepLoai)}</td>
+              <td class="l">${escapeHtml(autoProposalForLeader(r))}</td>
+            </tr>
+          `).join('') + `
+            <tr style="font-weight:700; background:#F8FAFC;">
+              <td class="c" colspan="2">Tổng</td>
+              <td class="l">${numDepts} đơn vị / ${numLeaders} lãnh đạo</td>
+              <td class="c">${totalValid}</td>
+              <td class="c">-</td>
+              <td class="c">-</td>
+              <td class="c">-</td>
+            </tr>
+          `;
+
+      const appendixItemsHtml = rows.length === 0
+        ? '<p class="paper-para" style="font-style:italic;">(Chưa có dữ liệu ý kiến đóng góp ẩn danh)</p>'
+        : rows.map((r, idx) => {
+            const rawComments = getVerbatimCommentsForLeader(r.khoa, r.hoTenLanhDao);
+            const grouped = groupIdenticalComments(rawComments);
+            const headerLine = `<p class="paper-para" style="font-weight:700; margin-top:8pt; margin-bottom:2pt;">${idx + 1}. ${escapeHtml(r.khoa)}: Ông/Bà ${escapeHtml(r.hoTenLanhDao)} (Chức vụ: ${escapeHtml(r.chucVu || '—')}, ${rawComments.length}/${r.soPhieuHopLe} phiếu có ý kiến)</p>`;
+            if (grouped.length === 0) {
+              return headerLine + `<p class="paper-para" style="font-style:italic; color:#334155;">- Chưa có ý kiến đóng góp bằng văn bản.</p>`;
+            }
+            const lines = grouped.map((g, ci) =>
+              `<p class="paper-para" style="margin-bottom:2pt;">- Ý kiến ${ci + 1}: “${escapeHtml(g.text)}”${g.count > 1 ? ` <em>(${String(g.count).padStart(2, '0')} phiếu cùng ý kiến)</em>` : ''}</p>`
+            ).join('');
+            return headerLine + lines;
+          }).join('');
+
+      target.innerHTML = `
+        <table class="paper-header-tbl" style="width:100%; border-collapse:collapse; margin-bottom:14pt; table-layout:fixed;">
+          <tr>
+            <td style="width:45%; text-align:center; vertical-align:top; border:none; padding:0 4pt 0 0;">
+              <div class="paper-org-1" style="font-weight:400;">BỆNH VIỆN ĐA KHOA HÙNG VƯƠNG</div>
+              <div class="paper-org-2">PHÒNG KẾ HOẠCH TỔNG HỢP</div>
+              <div class="paper-line-left" style="width:85px;"></div>
+              <div style="font-size:11.5pt; margin-top:6pt;">Số: ${soDisplay}/BC-KHTH</div>
+            </td>
+            <td style="width:55%; text-align:center; vertical-align:top; border:none; padding:0 0 0 4pt;">
+              <div class="paper-nat-1">CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM</div>
+              <div class="paper-nat-2">Độc lập - Tự do - Hạnh phúc</div>
+              <div style="font-size:12pt; font-style:italic; margin-top:6pt;">Chí Đám, ngày ${escapeHtml(rDay)} tháng ${escapeHtml(rMonth)} năm ${escapeHtml(rYear)}</div>
+            </td>
+          </tr>
+        </table>
+
+        <div class="paper-title" style="font-size:15pt; margin-top:4pt;">BÁO CÁO</div>
+        <div class="paper-subtitle" style="font-size:13pt; margin-bottom:12pt;">Tổng hợp kết quả bỏ phiếu tín nhiệm lãnh đạo các đơn vị năm 2026</div>
+
+        <p style="text-align:center; font-weight:700; margin-bottom:10pt;">Kính gửi: Ban Giám đốc Bệnh viện Đa khoa Hùng Vương</p>
+
+        <p class="paper-para">
+          Thực hiện Quy trình đánh giá lãnh đạo trước khi tái bổ nhiệm (mã hiệu QT-NSTL-01/BVĐKHV) và căn cứ biên bản kiểm phiếu khảo sát ý kiến nhân viên (mẫu BM-01/QT-NSTL-01) tại các đơn vị, Phòng Kế hoạch Tổng hợp báo cáo tổng hợp kết quả bỏ phiếu tín nhiệm lãnh đạo cấp trung năm 2026 như sau:
+        </p>
+
+        <div class="paper-section" style="text-transform:none;">I. Tình hình triển khai</div>
+        <p class="paper-para">
+          1. Thời gian triển khai khảo sát từ ngày ${escapeHtml(startDate)} đến ngày ${escapeHtml(endDate)} tại ${numDepts} đơn vị với tổng số ${numLeaders} cán bộ lãnh đạo được đánh giá.
+        </p>
+        <p class="paper-para">
+          2. Tổng số phiếu đã phát ra là ${totalIssued} phiếu, số phiếu thu về là ${totalCollected} phiếu, trong đó có ${totalValid} phiếu hợp lệ và ${totalInvalid} phiếu không hợp lệ. Tỷ lệ tham gia đạt ${participationPct}%, bảo đảm yêu cầu tối thiểu 80% nhân sự hiện diện tại đơn vị và nguyên tắc bảo mật ẩn danh.
+        </p>
+
+        <div class="paper-section" style="text-transform:none;">II. Kết quả tổng hợp theo đơn vị</div>
+        <table class="paper-table" style="font-size:11.5pt; table-layout:fixed; width:100%;">
+          <thead>
+            <tr>
+              <th style="width:6%;">STT</th>
+              <th style="width:16%;">Đơn vị</th>
+              <th style="width:24%;">Họ và tên, chức vụ</th>
+              <th style="width:10%;">Phiếu hợp lệ</th>
+              <th style="width:10%;">Điểm TB</th>
+              <th style="width:13%;">Xếp loại</th>
+              <th style="width:21%;">Đề xuất</th>
+            </tr>
+          </thead>
+          <tbody>${tableRowsHtml}</tbody>
+        </table>
+
+        <p class="paper-para" style="font-weight:700; margin-top:6pt;">Phân loại theo thang điểm tại mục 5.2 Quy trình QT-NSTL-01/BVĐKHV:</p>
+        <p class="paper-para">- Xuất sắc (90 đến 100 điểm): ${cXS} người (${pct(cXS)}%).</p>
+        <p class="paper-para">- Khá tốt (80 đến 89 điểm): ${cKT} người (${pct(cKT)}%).</p>
+        <p class="paper-para">- Trung bình (50 đến 79 điểm): ${cTB} người (${pct(cTB)}%), trong đó từ 75 đến 79 điểm là ${cTB75} người và từ 50 đến dưới 75 điểm là ${cTB50} người.</p>
+        <p class="paper-para">- Yếu hoặc Kém (dưới 50 điểm): ${cYK} người (${pct(cYK)}%).</p>
+
+        <div class="paper-section" style="text-transform:none;">III. Đề xuất hướng xử lý</div>
+        <p class="paper-para">
+          1. Đối với nhóm đạt từ 80 điểm trở lên và không vi phạm tiêu chí trọng yếu (${cXS + cKT} người): đề xuất tái bổ nhiệm chính thức; các trường hợp xếp loại Xuất sắc xem xét đưa vào quy hoạch cán bộ nguồn.
+        </p>
+        <p class="paper-para">
+          2. Đối với nhóm đạt từ 75 đến 79 điểm (${cTB75} người): đề xuất xem xét tái bổ nhiệm kèm yêu cầu khắc phục các tiêu chí dưới 7,0 điểm.
+        </p>
+        <p class="paper-para">
+          3. Đối với nhóm đạt dưới 75 điểm hoặc có cảnh báo tiêu chí trọng yếu về phân công công việc, đoàn kết nội bộ, giữ chân nhân sự, tác phong và y đức (${cWarn} người): đề xuất Ban Giám đốc tổ chức phỏng vấn giải trình, xem xét áp dụng thời gian thử thách 06 tháng hoặc không tái bổ nhiệm nếu dưới 50 điểm.
+        </p>
+        <p class="paper-para">
+          4. Nguyên văn ý kiến đóng góp ẩn danh của nhân viên theo từng lãnh đạo được tổng hợp tại Phụ lục kèm theo báo cáo này.
+        </p>
+        <p class="paper-para" style="margin-top:8pt;">
+          Trên đây là báo cáo của Phòng Kế hoạch Tổng hợp, kính trình Ban Giám đốc xem xét, đối chiếu dữ liệu thực tế nhiệm kỳ để chỉ đạo thực hiện./.
+        </p>
+
+        <table class="paper-sigs-tbl" style="width:100%; border-collapse:collapse; table-layout:fixed; margin-top:16pt;">
+          <tr>
+            <td style="width:48%; vertical-align:top; border:none; padding:0 6pt; font-size:11.5pt;">
+              <div style="font-weight:700; font-style:italic;">Nơi nhận:</div>
+              <div>- Như trên;</div>
+              <div>- Lưu: VT, KHTH.</div>
+            </td>
+            <td style="width:52%; text-align:center; vertical-align:top; border:none; padding:0 6pt; font-weight:700; font-size:12.5pt;">
+              TRƯỞNG PHÒNG
+              <div style="height:62pt;"></div>
+              <div>${escapeHtml(signer)}</div>
+            </td>
+          </tr>
+        </table>
+
+        <div class="report-page-break"></div>
+
+        <div style="text-align:center; font-weight:700; font-size:13.5pt; margin-top:6pt;">PHỤ LỤC</div>
+        <div style="text-align:center; font-weight:700; font-size:12.5pt; margin-top:2pt;">TỔNG HỢP NGUYÊN VĂN Ý KIẾN ĐÓNG GÓP ẨN DANH THEO TỪNG LÃNH ĐẠO</div>
+        <div style="text-align:center; font-style:italic; font-size:11.5pt; margin-bottom:12pt;">
+          (Kèm theo Báo cáo số ${soDisplay}/BC-KHTH ngày ${escapeHtml(rDay)} tháng ${escapeHtml(rMonth)} năm ${escapeHtml(rYear)} của Phòng Kế hoạch Tổng hợp)
+        </div>
+        <p class="paper-para">
+          Toàn bộ ý kiến đóng góp, đề xuất tự do trên phiếu khảo sát (mẫu BM-01/QT-NSTL-01) được ghi chép nguyên văn, giữ đúng ý chí và cách diễn đạt của người viết; không tách bạch, phân loại thành ưu điểm hay nhược điểm và không gắn nhãn đánh giá. Mỗi lãnh đạo được trình bày thành một mục riêng.
+        </p>
+        ${appendixItemsHtml}
+        <p class="paper-para" style="font-style:italic; font-size:11.5pt; margin-top:12pt;">
+          Lưu ý: Trường hợp nhiều phiếu có nội dung giống hệt nhau thì giữ nguyên câu chữ và ghi chú thêm số lượt ở cuối câu, ví dụ “(02 phiếu cùng ý kiến)”; bảo mật tuyệt đối danh tính người điền phiếu.
+        </p>
+      `;
+    }
+
+    function exportBgdReportWord() {
+      renderBgdFinalReport();
+      const content = document.getElementById('bgd-final-report-content').innerHTML;
       const wordDoc = `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
       <head><meta charset="utf-8" />
       <style>
-        @page { size: A4 portrait; margin: 18mm 15mm 18mm 28mm; }
-        body { font-family: "Times New Roman", serif; font-size: 12.5pt; line-height: 1.32; color: #000; }
+        @page { size: A4 portrait; margin: 20mm 15mm 20mm 30mm; }
+        body { font-family: "Times New Roman", serif; font-size: 13pt; line-height: 1.35; color: #000; }
         .paper-org-1 { font-size: 10.5pt; white-space: nowrap; }
         .paper-org-2 { font-size: 11pt; font-weight: bold; white-space: nowrap; }
-        .paper-line-left { width: 95px; border-bottom: 1px solid #000; margin: 4pt auto 0; }
+        .paper-line-left { width: 85px; border-bottom: 1px solid #000; margin: 4pt auto 0; }
         .paper-nat-1 { font-size: 11pt; font-weight: bold; white-space: nowrap; }
         .paper-nat-2 { display: inline-block; font-size: 12.5pt; font-weight: bold; white-space: nowrap; padding-bottom: 3pt; border-bottom: 1px solid #000; }
-        .paper-title { text-align: center; font-size: 14pt; font-weight: bold; margin-top: 6pt; }
-        .paper-subtitle { text-align: center; font-size: 12.5pt; font-weight: bold; margin-bottom: 10pt; }
+        .paper-title { text-align: center; font-size: 15pt; font-weight: bold; margin-top: 6pt; }
+        .paper-subtitle { text-align: center; font-size: 13pt; font-weight: bold; margin-bottom: 10pt; }
         .paper-para { text-align: justify; text-indent: 12.7mm; margin: 4pt 0; }
-        .paper-list { list-style: none; padding-left: 0; margin: 2pt 0 8pt 0; }
-        .paper-list li { text-indent: 12.7mm; margin-bottom: 2pt; }
         .paper-section { font-weight: bold; text-indent: 12.7mm; margin: 8pt 0 4pt 0; }
-        table.paper-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 5pt 0 10pt 0; font-size: 12pt; }
-        table.paper-table th, table.paper-table td { border: 1px solid #000; padding: 6pt; }
+        table.paper-table { width: 100%; border-collapse: collapse; table-layout: fixed; margin: 6pt 0 10pt 0; font-size: 11.5pt; }
+        table.paper-table th, table.paper-table td { border: 1px solid #000; padding: 5pt; }
         table.paper-table th { font-weight: bold; text-align: center; }
         table.paper-table td.c { text-align: center; }
         table.paper-table td.l { text-align: left; }
-        .paper-closing { text-align: justify; text-indent: 12.7mm; font-weight: bold; font-style: italic; margin: 8pt 0 12pt 0; }
+        .report-page-break { page-break-before: always; }
       </style></head><body>${content}</body></html>`;
       const blob = new Blob(['\uFEFF' + wordDoc], { type: 'application/msword;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = 'Bien_Ban_Hop_BGD' + suffix + '.doc';
+      a.download = 'bao-cao-tin-nhiem-lanh-dao-2026.doc';
       a.click();
-      showToast("Đã tải xuống file Word Biên bản Họp Ban Giám đốc.");
+      showToast("Đã tải xuống file Word Báo cáo tín nhiệm lãnh đạo 2026.");
+    }
+
+    function exportBgdWord() {
+      exportBgdReportWord();
     }
 
     function onMinutesDeptChange() {
@@ -2574,15 +3037,17 @@
       document.getElementById('min-phat').value = maxHopLe + maxKhongHopLe;
 
       const wrap = document.getElementById('min-leader-checks');
-      wrap.innerHTML = list.map((item, idx) => `
+      wrap.innerHTML = list.map((item, idx) => {
+        const closedTag = isLeaderClosed(khoa, item.hoTen) ? ' <span class="badge badge-closed" style="font-size:0.68rem;">Đã chốt</span>' : '';
+        return `
         <label class="leader-check-item">
           <input type="checkbox" class="min-ld-cb" data-idx="${idx}" ${item.checked ? 'checked' : ''} onchange="renderMinutesPreview()" />
           <div style="flex:1;">
-            <strong>${item.hoTen}</strong>
-            <div style="font-size:0.75rem; color:var(--hv-muted);">${item.chucVu || ''} • ${item.soPhieu} phiếu • ${item.soPhieu > 0 ? item.tongDiem + ' đ (' + item.xepLoai + ')' : 'Chưa có phiếu'}</div>
+            <strong>${escapeHtml(item.hoTen)}</strong>${closedTag}
+            <div style="font-size:0.75rem; color:var(--hv-muted);">${escapeHtml(item.chucVu || '')} • ${item.soPhieu} phiếu • ${item.soPhieu > 0 ? item.tongDiem + ' đ (' + item.xepLoai + ')' : 'Chưa có phiếu'}</div>
           </div>
-        </label>
-      `).join('');
+        </label>`;
+      }).join('');
       window._minutesCandidates = list;
       renderMinutesPreview();
     }

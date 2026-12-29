@@ -19,6 +19,7 @@ var SHEET_SUMMARY_LEADER = 'TongHop_TheoLanhDao';
 var SHEET_SUMMARY_DEPT = 'TongHop_TheoKhoa';
 var SHEET_MINUTES = 'BienBan_KiemPhieu';
 var SHEET_BGD = 'KetLuan_BGD';
+var SHEET_CLOSED = 'DanhSach_DaChot';
 var BGD_API_PIN = 'bgd2026';
 
 var DEFAULT_LEADERS = [["Ban giám đốc",3,"00004","Đặng Thanh Hải","Giám đốc bệnh viện","Bác sĩ CKII"],["Ban giám đốc",3,"01155","Nguyễn Trạch Dân","Phó giám đốc","Thạc sĩ, Bác sĩ"],["Ban giám đốc",3,"00005","Nguyễn Văn Ngọc","Phó giám đốc","Bác sĩ CKII"],["Ban Kiểm soát",3,"00143","Nguyễn Minh Hòa","Trưởng Ban Kiểm Soát","Kế toán đại học"],["Chẩn Đoán Hình Ảnh",39,"00296","Nguyễn Thành Lâm","Kỹ thuật viên trưởng","Kỹ thuật viên Đại học"],["Chẩn Đoán Hình Ảnh",39,"00102","Lê Đức Mạnh","Kỹ thuật viên trưởng bộ phận","Kỹ thuật viên Cao đẳng"],["Chẩn Đoán Hình Ảnh",39,"00383","Nguyễn Hoài Nam","Phó trưởng Khoa","Bác sĩ CKI"],["Chẩn Đoán Hình Ảnh",39,"00018","Trần Văn Kiên","Phó trưởng Khoa","Thạc sĩ, Bác sĩ"],["Chẩn Đoán Hình Ảnh",39,"00225","Trương Minh Học","Phó trưởng Khoa","Bác sĩ Chẩn đoán hình ảnh cơ bản"],["Chẩn Đoán Hình Ảnh",39,"00014","Ngô Văn Quý","Trưởng khoa","Bác sĩ CKI"],["Chấn thương chỉnh hình - Ngoại thần kinh",30,"00192","Hà Huy Hùng","Điều dưỡng trưởng khoa","Điều dưỡng trung cấp"],["Chấn thương chỉnh hình - Ngoại thần kinh",30,"00608","Bùi Mạnh Hiệp","Phó trưởng Khoa","Bác sĩ Nội trú"],["Chấn thương chỉnh hình - Ngoại thần kinh",30,"00859","Sùng Seo Xướng","Phó trưởng Khoa","Bác sĩ Nội trú"],["Chấn thương chỉnh hình - Ngoại thần kinh",30,"00062","Nguyễn Xuân Chiến","Trưởng khoa","Bác sĩ CKI"],["Da liễu - Thẩm mỹ",9,"00587","Hồ Thị Phương Thảo","Điều dưỡng trưởng khoa","Điều dưỡng Cao đẳng"],["Da liễu - Thẩm mỹ",9,"00340","Trần Thị Ngoan","Trưởng khoa","Bác sĩ CKI"],["Điều Dưỡng",3,"00206","Nguyễn Thị Hồng Tiệp","Chủ tịch Công đoàn","Cử nhân công tác xã hội"],["Điều Dưỡng",3,"00036","Trần Thị Minh Phương","Điều dưỡng trưởng Bệnh viện","Điều dưỡng Chuyên khoa 1"],["Dinh Dưỡng",38,"00114","Nguyễn Thị Hà","Bếp phó","Nhân viên cấp dưỡng"],["Dinh Dưỡng",38,"00574","Bùi Xuân Mạnh","Bếp trưởng","Nhân viên cấp dưỡng"],["Dinh Dưỡng",38,"00827","Ban Văn Tuyền","Tổ trưởng","Nhân viên cấp dưỡng"],["Dinh Dưỡng",38,"00585","Lê Văn Hởi","Tổ trưởng","Nhân viên cấp dưỡng"],["Dinh Dưỡng",38,"00565","Phạm Thị Luyên","Tổ trưởng","Nhân viên cấp dưỡng"],["Dinh Dưỡng",38,"00932","Lê Thị Luyến","Tổ trưởng Tổ chế biến","Nhân viên cấp dưỡng"],["Đội Lái Xe",15,"01104","Đặng Đức Đoàn","Đội phó","Cao đẳng kỹ thuật hóa học"],["Đội Lái Xe",15,"00480","Nguyễn Duy Côn","Đội phó","Nhân viên lái xe"],["Đội Lái Xe",15,"00717","Nguyễn Tư Duy","Đội trưởng lái xe","Nhân viên lái xe"],["Dược",26,"00424","Tống Thanh Bình","Phó trưởng Khoa","Dược sĩ CKI"],["Dược",26,"00407","Nguyễn Thị Hằng","Tổ trưởng","Thạc sĩ - Dược sĩ"],["HĐQT",3,"00001","Phạm Văn Học","Chủ tịch HĐQT - TGĐ","Luật sư"],["HĐQT",3,"00002","Trần Liên Việt","Thành viên HĐQT - Phó Tổng Giám đốc","Thạc sĩ Luật"],["HĐQT",3,"00003","Nguyễn Thọ Trường","Thành viên Hội đồng quản trị","Bác sĩ CKII"],["Hồi Sức Cấp Cứu",89,"00050","Nguyễn Văn Dũng","Điều dưỡng trưởng bộ phận","Điều dưỡng Cao đẳng"],["Hồi Sức Cấp Cứu",89,"00053","Phạm Hải Dương","Điều dưỡng trưởng bộ phận","Điều dưỡng Đại học"],["Hồi Sức Cấp Cứu",89,"00221","Phạm Minh Phụng","Điều dưỡng trưởng bộ phận","Điều dưỡng Đại học"],["Hồi Sức Cấp Cứu",89,"00130","Lương Minh Tuấn","Phó giám đốc kiêm Trưởng khoa HSCC","Bác sĩ CKI"],["Hồi Sức Cấp Cứu",89,"00037","Hà Thanh Tùng","Phó Giám đốc TTCC kiêm Điều dưỡng trưởng khoa","Điều dưỡng Đại học"],["Hồi Sức Cấp Cứu",89,"00123","Lương Thị Minh Huệ","Phó trưởng Khoa","Bác sĩ CKI"],["Hồi Sức Cấp Cứu",89,"00193","Nguyễn Thị Lan Chi","Phó trưởng Khoa","Thạc sĩ, Bác sĩ"],["Hồi Sức Cấp Cứu",89,"00009","Nguyễn Văn Dũng","Phó trưởng Khoa","Bác sĩ Đa khoa"],["Hồi Sức Cấp Cứu",89,"00207","Phạm Quang Chiến","Phó trưởng Khoa","Bác sĩ CKI"],["Hồi Sức Cấp Cứu",89,"00900","Phan Ánh Hồng","Trưởng đơn vị","Bác sĩ Đa khoa"],["Hùng Vương Farm",32,"00621","Nguyễn Mạnh Lai","Giám đốc công ty","Kỹ sư nông nghiệp"],["Hùng Vương Farm",32,"00606","Đỗ Thị Chà My","Kế toán trưởng công ty","Kế toán đại học"],["Hùng Vương Farm",32,"00049","Ngô Văn Đăng","Phó giám đốc công ty","Nhân viên trồng rau"],["Hùng Vương Farm",32,"01363","Nguyễn Quang Tùng","Tổ trưởng","Kỹ sư lâm nghiệp"],["Hùng Vương Farm",32,"00519","Nguyễn Văn Du","Tổ trưởng","Nhân viên trồng rau"],["Hùng Vương Farm",32,"01628","Hà Đình Quý","Tổ trưởng Tổ chăn nuôi","Bác sĩ thú y"],["Hùng Vương Farm",32,"00840","Phùng Văn Hà","Tổ trưởng tổ sản xuất","Nhân viên trồng rau"],["Khám Bệnh",20,"00343","Trần Thị Thu Phương","Điều dưỡng trưởng khoa","Điều dưỡng Đại học"],["Khám Bệnh",20,"00132","Lê Văn Hợi","Phó trưởng khoa","Bác sĩ CK Nội Tim mạch"],["Khám Bệnh",20,"00279","Lương Hải Yến","Phó trưởng Khoa","Bác sĩ CKI"],["Khám Bệnh",20,"00558","Trần Thị Thanh Hằng","Tổ trưởng Tổ phát triển thương mại KSK doanh nghiệp","Dược sĩ Cao đẳng"],["Khám Bệnh",20,"00871","Trần Đức Quyền","Trưởng đơn vị","Bác sĩ CKI"],["Khám Bệnh",20,"00243","Đỗ Thị Thu","Trưởng khoa","Bác sĩ CKI"],["Kiểm soát nhiễm khuẩn và PC bệnh tật",52,"00182","Nguyễn Thị Thanh Nhàn","Điều dưỡng trưởng khoa","Điều dưỡng Đại học"],["Kiểm soát nhiễm khuẩn và PC bệnh tật",52,"00017","Nguyễn Văn Đoàn","Phó trưởng khoa","Trung cấp điện"],["Kiểm soát nhiễm khuẩn và PC bệnh tật",52,"00883","Ngô Thị Mến","Tổ phó Tổ hộ lý","Nhân viên hộ lý"],["Kiểm soát nhiễm khuẩn và PC bệnh tật",52,"00065","Nguyễn Văn Lịch","Tổ trưởng","Nhân viên hộ lý"],["Kiểm soát nhiễm khuẩn và PC bệnh tật",52,"00465","Lâm Duy Khương","Trưởng khoa","Thạc sĩ, Bác sĩ"],["Kinh Doanh",42,"01044","Trần Thị Quỳnh Nga","Phó Trưởng Phòng","Trung cấp sư phạm"],["Kinh Doanh",42,"00313","Chu Lệ Quyên","Tổ trưởng Tổ quản lý phòng yêu cầu","Cử nhân Quốc tế học"],["Kinh Doanh",42,"00427","Nguyễn Vĩnh An","Tổ trưởng tổ truyền thông","Cao đẳng Công nghệ truyền hình"],["Kinh Doanh",42,"00560","Đặng Trung Kiên","Trưởng phòng","Kỹ thuật viên Đại học"],["Kỹ Thuật - Hạ Tầng",27,"00241","Nguyễn Tuấn Anh","Phó Trưởng Phòng","Cử nhân kỹ thuật y sinh"],["Kỹ Thuật - Hạ Tầng",27,"00258","Nguyễn Văn Hoan","Phó Trưởng Phòng","Trung cấp điện"],["Kỹ Thuật - Hạ Tầng",27,"00555","Nguyễn Văn Hoàng","Tổ trưởng","Nhân viên kỹ thuật"],["Kỹ Thuật - Hạ Tầng",27,"00220","Phùng Đức Hiếu","Tổ trưởng","Kỹ sư xây dựng"],["Kỹ Thuật - Hạ Tầng",27,"00106","Nguyễn Xuân Tình","Trưởng phòng","Kỹ sư CNĐT"],["Liên Chuyên Khoa",48,"00020","Đàm Văn Hùng","Điều dưỡng trưởng khoa","Điều dưỡng Đại học"],["Liên Chuyên Khoa",48,"00290","Nguyễn Văn Thắng","Phó trưởng Khoa","Bác sĩ CKI"],["Liên Chuyên Khoa",48,"00222","Sùng Đức Long","Phó trưởng Khoa","Bác sĩ Nội trú"],["Liên Chuyên Khoa",48,"00111","Hoàng Trung Đức","Trưởng khoa","Bác sĩ CKI"],["Ngoại Tổng Hợp",28,"00208","Trần Mạnh Giang","Điều dưỡng trưởng khoa","Điều dưỡng Đại học"],["Ngoại Tổng Hợp",28,"00060","Lục Việt Tiệp","Phó trưởng Khoa","Thạc sĩ, Bác sĩ"],["Ngoại Tổng Hợp",28,"00122","Phạm Văn Thái","Trưởng khoa","Bác sĩ CKI"],["Nhi",70,"00142","Nguyễn Thị Hồng Chiêm","Điều dưỡng trưởng bộ phận","Điều dưỡng Đại học"],["Nhi",70,"00074","Trần Thị Hồng","Điều dưỡng trưởng khoa kiêm Phó phòng Điều dưỡng","Điều dưỡng Đại học"],["Nhi",70,"00743","Phạm Thị Ngân","Phó giám đốc trung tâm","Bác sĩ Y học dự phòng"],["Nhi",70,"01102","Lục Chí Thắng","Phó trưởng khoa","Bác sĩ Nội trú"],["Nhi",70,"00342","Triệu Thị Trang","Phó trưởng Khoa","Bác sĩ CKI"],["Nhi",70,"00184","Trần Thị Cườm","Trưởng khoa","Thạc sĩ, Bác sĩ"],["Nội Tổng Hợp",50,"00461","Phạm Thế Hùng","Điều dưỡng trưởng bộ phận","Điều dưỡng Cao đẳng"],["Nội Tổng Hợp",50,"00156","Vi Ngọc Tùng","Điều dưỡng trưởng bộ phận","Điều dưỡng Đại học"],["Nội Tổng Hợp",50,"00136","Nguyễn Văn Dương","Điều dưỡng trưởng khoa","Điều dưỡng Đại học"],["Nội Tổng Hợp",50,"00228","Hà Văn Tước","Phó trưởng Khoa","Bác sĩ Đa khoa"],["Nội Tổng Hợp",50,"01146","Nguyễn Thành Công","Trưởng đơn vị","Bác sĩ Nội trú"],["Nội Tổng Hợp",50,"00212","Lâm Ngọc Du","Trưởng khoa","Bác sĩ CKI"],["Pháp chế",38,"00527","Nguyễn Văn Ngọc","Đội phó an ninh","Nhân viên an ninh"],["Pháp chế",38,"01051","Phan Văn Tuấn","Đội trưởng","Nhân viên an ninh"],["Pháp chế",38,"00236","Nguyễn Đức Nhưng","Trưởng phòng","Luật sư"],["Phòng Công Nghệ Thông Tin",8,"00268","Mai Trí Tuệ","Phó Trưởng Phòng","Cao đẳng tin học"],["Phòng Công Nghệ Thông Tin",8,"00088","Nguyễn Minh Tuyên","Trưởng phòng","Kỹ sư CNTT"],["Phòng Kế hoạch Tổng Hợp",24,"00362","Ma Huyền Trang","Phó Trưởng Phòng","Cử nhân Quản trị nhân lực"],["Phòng Kế hoạch Tổng Hợp",24,"00008","Phan Vĩnh Khanh","Phó Trưởng Phòng","Y sĩ điều trị"],["Phòng Kế hoạch Tổng Hợp",24,"00338","Bùi Thị Đào","Tổ trưởng","Điều dưỡng trung cấp"],["Phòng Kế hoạch Tổng Hợp",24,"00260","Trần Đình Vũ","Tổ trưởng","Điều dưỡng Cao đẳng"],["Phòng Kế hoạch Tổng Hợp",24,"00345","Hoàng Đức Luyện","Tổ trưởng Tổ NVY-HN-BHYT","Kỹ sư CNTT"],["Phòng Kế hoạch Tổng Hợp",24,"00133","Ma Văn Hoàng","Trưởng phòng","Kỹ sư CNTT"],["Phụ Sản",46,"00043","Nguyễn Thị Thanh Liễu","Hộ sinh trưởng","Cử nhân Điều dưỡng Sản Phụ Khoa"],["Phụ Sản",46,"00436","Tạ Anh Kiên","Phó giám đốc kiêm Trưởng khoa Phụ Sản","Bác sĩ CKII"],["Phụ Sản",46,"00150","Trần Công Dũng","Phó trưởng Khoa","Bác sĩ CKI"],["Phụ Sản",46,"00403","Trịnh Thị Hạnh","Phó trưởng Khoa","Bác sĩ Nội trú"],["PKĐK Hùng Vương - Chân Mộng",39,"00330","Bùi Sinh Cung","Điều dưỡng trưởng phòng khám","Điều dưỡng Đại học"],["PKĐK Hùng Vương - Chân Mộng",39,"00433","Nguyễn Đức Huỳnh","Giám đốc phòng khám","Bác sĩ Đa khoa"],["PKĐK Hùng Vương - Chân Mộng",39,"01123","Nguyễn Kim Huệ","Kế toán trưởng phòng khám","Kế toán đại học"],["PKĐK Hùng Vương - Chân Mộng",39,"00744","Đỗ Ngọc Hoàng","Tổ trưởng","Nhân viên an ninh"],["PKĐK Hùng Vương - Kim Xuyên",37,"00069","Nguyễn Ngọc Thanh","Điều dưỡng trưởng phòng khám","Điều dưỡng Cao đẳng"],["PKĐK Hùng Vương - Kim Xuyên",37,"00395","Nguyễn Tất Thành","Giám đốc phòng khám","Bác sĩ Nội trú"],["PKĐK Hùng Vương - Kim Xuyên",37,"00991","Nguyễn Thị Hoài Thương","Kế toán trưởng công ty","Kế toán đại học"],["PKĐK Hùng Vương - Kim Xuyên",37,"00979","Phạm Việt Đức","Phó Giám đốc chuyên môn","Bác sĩ CK YHCT"],["PKĐK Hùng Vương - Kim Xuyên",37,"00813","Nguyễn Văn Cường","Tổ trưởng","Nhân viên an ninh"],["PKĐK Hùng Vương - Sơn Dương",48,"00034","Nguyễn Thị Hằng","Điều dưỡng trưởng phòng khám","Điều dưỡng Cao đẳng"],["PKĐK Hùng Vương - Sơn Dương",48,"01134","Nguyễn Văn Thiết","Giám đốc phòng khám","Bác sĩ CKI"],["PKĐK Hùng Vương - Sơn Dương",48,"00075","Trần Minh Sơn Tùng","Giám đốc phòng khám","Kế toán đại học"],["PKĐK Hùng Vương - Sơn Dương",48,"00787","Nguyễn Thị Hồng Diệp","Kế toán trưởng phòng khám","Kế toán đại học"],["PKĐK Hùng Vương - Sơn Dương",48,"00485","Nguyễn Văn Anh","Tổ trưởng","Nhân viên an ninh"],["PKĐK Hùng Vương - Thanh Ba",37,"00334","Bùi Trọng Toàn","Điều dưỡng trưởng phòng khám","Điều dưỡng Cao đẳng"],["PKĐK Hùng Vương - Thanh Ba",37,"01641","Phạm Thị Thúy Nga","Kế toán trưởng phòng khám","Kế toán đại học"],["PKĐK Hùng Vương - Thanh Ba",37,"01055","Lê Ngọc Dung","Phó GĐ chuyên môn PK","Bác sĩ CK Nhi"],["PKĐK Hùng Vương - Thanh Ba",37,"00538","Bùi Thị Phấn","Phó trưởng Khoa","Bác sĩ Nội trú"],["PKĐK Hùng Vương - Thanh Ba",37,"01667","Bùi Hồng Sơn","Tổ trưởng","Nhân viên an ninh"],["Siêu Thị Hùng Vương Mart",14,"00777","Nguyễn Thị Ngọc Ánh","Kế toán trưởng công ty","Kế toán đại học"],["Tài chính",17,"00257","Nguyễn Thành Long","Phó Trưởng Phòng","Kế toán đại học"],["Tài chính",17,"01071","Vũ Ngọc Duy","Phó Trưởng Phòng","Kế toán đại học"],["Tài chính",17,"00149","Phạm Thị Lan Hương","Trưởng Ban","Kế toán đại học"],["Tài chính",17,"00107","Nguyễn Thị Thanh Nhàn","Trưởng phòng kiêm kế toán trưởng","Kế toán đại học"],["Tim Mạch",31,"00409","Nguyễn Duy Hùng","Điều dưỡng trưởng khoa","Điều dưỡng Đại học"],["Tim Mạch",31,"00449","Lưu Thanh Hùng","Phó trưởng Khoa","Thạc sĩ, Bác sĩ"],["Tim Mạch",31,"01511","Phan Nhật Minh","Phó Trưởng Phòng","Bác sĩ Nội trú"],["Tim Mạch",31,"00858","Piter Martinez Benitez","Trưởng khoa","Bác sĩ CKI"],["Trung tâm cấp cứu 115",25,"00170","Lê Đức Dũng","Điều dưỡng trưởng bộ phận","Điều dưỡng Cao đẳng"],["Trung tâm cấp cứu 115",25,"00396","Phùng Chí Nhân","Giám đốc Trung tâm cấp cứu 115","Thạc sĩ, Bác sĩ"],["Trung tâm cấp cứu 115",25,"00266","Bùi Đức Dũng","Phó giám đốc trung tâm 115","Bác sĩ CKI"],["Trung tâm mua sắm tập trung",11,"00230","Phạm Đức Hân","Giám đốc Trung tâm","Thạc sĩ - Dược sĩ"],["Trung tâm mua sắm tập trung",11,"00231","Hà Thị Vân Thanh","Phó giám đốc Trung tâm mua sắm tập trung","Kế toán đại học"],["Trung tâm mua sắm tập trung",11,"00281","Phạm Thị Hải Yến","Phó giám đốc Trung tâm mua sắm tập trung","cử nhân sư phạm"],["Ung Bướu và Chăm sóc giảm nhẹ",26,"00061","Nguyễn Văn Quân","Điều dưỡng trưởng khoa","Điều dưỡng Đại học"],["Ung Bướu và Chăm sóc giảm nhẹ",26,"00253","Đinh Xuân Tuyên","Phó trưởng Khoa","Bác sĩ CKI"],["Ung Bướu và Chăm sóc giảm nhẹ",26,"00423","Nguyễn Thị Hoa","Phó trưởng Khoa","Thạc sĩ, Bác sĩ"],["Ung Bướu và Chăm sóc giảm nhẹ",26,"00644","Nghiêm Xuân Việt","Trưởng khoa","Bác sĩ CKI"],["Xét Nghiệm",30,"00695","Nguyễn Quang Trường","Kỹ thuật viên trưởng khoa","Kỹ thuật viên Đại học"],["Xét Nghiệm",30,"01013","Nguyễn Trung Kiên","Phó trưởng Khoa","Kỹ thuật viên Đại học"],["Xét Nghiệm",30,"00134","Trần Thị Khanh","Phó trưởng Khoa","Kỹ thuật viên Đại học"],["Xét Nghiệm",30,"00412","Nguyễn Thị Thu Hà","Trưởng khoa","Bác sĩ Giải phẫu bệnh cơ bản"],["YHCT - PHCN",41,"00086","Trịnh Thị Hồng Nhung","Điều dưỡng trưởng khoa","Điều dưỡng Đại học"],["YHCT - PHCN",41,"00462","Nguyễn Thị Minh Hải","Kỹ thuật viên trưởng bộ phận","Kỹ thuật viên Đại học"],["YHCT - PHCN",41,"00948","Nguyễn Đức Anh","Phó chủ nhiệm CLB văn thể","Điều dưỡng Đại học"],["YHCT - PHCN",41,"00477","Quách Nguyên Hải","Phó trưởng Khoa","Bác sĩ CK YHCT"],["YHCT - PHCN",41,"00306","Phùng Đức Đạt","Trưởng khoa","Bác sĩ Nội trú"]];
@@ -123,15 +124,15 @@ function setupSystem() {
         khoa,
         hoTen,
         chucVu,
-        '=COUNTIFS(' + SHEET_DATA + '!$C:$C, B' + r + ', ' + SHEET_DATA + '!$D:$D, C' + r + ', ' + SHEET_DATA + '!$T:$T, "Hợp lệ")'
+        '=COUNTIFS(' + SHEET_DATA + '!$C:$C; B' + r + '; ' + SHEET_DATA + '!$D:$D; C' + r + '; ' + SHEET_DATA + '!$T:$T; "Hợp lệ")'
       ];
       for (var cc = 0; cc < 10; cc++) {
-        rowF.push('=IF(E' + r + '=0, "", ROUND(AVERAGEIFS(' + SHEET_DATA + '!$' + critCols[cc] + ':$' + critCols[cc] + ', ' + SHEET_DATA + '!$C:$C, B' + r + ', ' + SHEET_DATA + '!$D:$D, C' + r + ', ' + SHEET_DATA + '!$T:$T, "Hợp lệ"), 2))');
+        rowF.push('=IF(E' + r + '=0; ""; ROUND(AVERAGEIFS(' + SHEET_DATA + '!$' + critCols[cc] + ':$' + critCols[cc] + '; ' + SHEET_DATA + '!$C:$C; B' + r + '; ' + SHEET_DATA + '!$D:$D; C' + r + '; ' + SHEET_DATA + '!$T:$T; "Hợp lệ"); 2))');
       }
-      rowF.push('=IF(E' + r + '=0, "", ROUND(AVERAGEIFS(' + SHEET_DATA + '!$Q:$Q, ' + SHEET_DATA + '!$C:$C, B' + r + ', ' + SHEET_DATA + '!$D:$D, C' + r + ', ' + SHEET_DATA + '!$T:$T, "Hợp lệ"), 1))');
-      rowF.push('=IF(E' + r + '=0, "Chưa khảo sát", IF(P' + r + '>=90, "Xuất sắc", IF(P' + r + '>=80, "Khá tốt", IF(P' + r + '>=50, "Trung bình", "Yếu / Kém"))))');
-      rowF.push('=IF(E' + r + '=0, "", IF(OR(K' + r + '<6, M' + r + '<6, N' + r + '<6, O' + r + '<6), "CẢNH BÁO: Có TC trọng yếu < 6,0", "Bình thường"))');
-      rowF.push('=IF(E' + r + '=0, "", IF(P' + r + '>=90, "Đủ ĐK tái bổ nhiệm; quy hoạch nguồn", IF(P' + r + '>=80, "Đủ ĐK tái bổ nhiệm chính thức", IF(P' + r + '>=75, "Xem xét tái BN kèm khắc phục", IF(P' + r + '>=50, "Phỏng vấn giải trình, thử thách 6T", "Không tái bổ nhiệm")))))');
+      rowF.push('=IF(E' + r + '=0; ""; ROUND(AVERAGEIFS(' + SHEET_DATA + '!$Q:$Q; ' + SHEET_DATA + '!$C:$C; B' + r + '; ' + SHEET_DATA + '!$D:$D; C' + r + '; ' + SHEET_DATA + '!$T:$T; "Hợp lệ"); 1))');
+      rowF.push('=IF(E' + r + '=0; "Chưa khảo sát"; IF(P' + r + '>=90; "Xuất sắc"; IF(P' + r + '>=80; "Khá tốt"; IF(P' + r + '>=50; "Trung bình"; "Yếu / Kém"))))');
+      rowF.push('=IF(E' + r + '=0; ""; IF(OR(K' + r + '<6; M' + r + '<6; N' + r + '<6; O' + r + '<6); "CẢNH BÁO: Có TC trọng yếu < 6,0"; "Bình thường"))');
+      rowF.push('=IF(E' + r + '=0; ""; IF(P' + r + '>=90; "Đủ ĐK tái bổ nhiệm; quy hoạch nguồn"; IF(P' + r + '>=80; "Đủ ĐK tái bổ nhiệm chính thức"; IF(P' + r + '>=75; "Xem xét tái BN kèm khắc phục"; IF(P' + r + '>=50; "Phỏng vấn giải trình, thử thách 6T"; "Không tái bổ nhiệm")))))');
       formulas.push(rowF);
     }
     shSumL.getRange(3, 1, formulas.length, sHeaders.length).setValues(formulas);
@@ -180,10 +181,10 @@ function setupSystem() {
         idx,
         dName,
         qs,
-        '=COUNTIFS(' + SHEET_LEADERS + '!$A:$A, B' + rr + ', ' + SHEET_LEADERS + '!$D:$D, "<>")',
-        '=COUNTIF(' + SHEET_DATA + '!$C:$C, B' + rr + ')',
-        '=COUNTIFS(' + SHEET_DATA + '!$C:$C, B' + rr + ', ' + SHEET_DATA + '!$T:$T, "Hợp lệ")',
-        '=IF(F' + rr + '=0, "", ROUND(AVERAGEIFS(' + SHEET_DATA + '!$Q:$Q, ' + SHEET_DATA + '!$C:$C, B' + rr + ', ' + SHEET_DATA + '!$T:$T, "Hợp lệ"), 1))'
+        '=COUNTIFS(' + SHEET_LEADERS + '!$A:$A; B' + rr + '; ' + SHEET_LEADERS + '!$D:$D; "<>")',
+        '=COUNTIF(' + SHEET_DATA + '!$C:$C; B' + rr + ')',
+        '=COUNTIFS(' + SHEET_DATA + '!$C:$C; B' + rr + '; ' + SHEET_DATA + '!$T:$T; "Hợp lệ")',
+        '=IF(F' + rr + '=0; ""; ROUND(AVERAGEIFS(' + SHEET_DATA + '!$Q:$Q; ' + SHEET_DATA + '!$C:$C; B' + rr + '; ' + SHEET_DATA + '!$T:$T; "Hợp lệ"); 1))'
       ]);
       idx++;
     }
@@ -217,12 +218,12 @@ function setupSystem() {
 
   shMin.getRange('A9:E9').merge().setValue('I. PHẦN KIỂM PHIẾU:').setFontFamily('Times New Roman').setFontSize(12).setFontWeight('bold');
   shMin.getRange('A10:B10').merge().setValue('Số phiếu hợp lệ (tối đa theo lãnh đạo):');
-  shMin.getRange('C10').setFormula('=IFERROR(MAXIFS(' + SHEET_SUMMARY_LEADER + '!$E:$E, ' + SHEET_SUMMARY_LEADER + '!$B:$B, B7), 0)');
+  shMin.getRange('C10').setFormula('=IFERROR(MAXIFS(' + SHEET_SUMMARY_LEADER + '!$E:$E; ' + SHEET_SUMMARY_LEADER + '!$B:$B; B7); 0)');
   shMin.getRange('A12:E12').merge().setValue('II. KẾT QUẢ TỔNG HỢP.').setFontFamily('Times New Roman').setFontSize(12).setFontWeight('bold');
   shMin.getRange('A13:E13').setValues([['STT', 'Họ và tên (người được đánh giá)', 'Số phiếu', 'Tổng điểm', 'Xếp loại']])
     .setFontFamily('Times New Roman').setFontSize(12).setFontWeight('bold').setHorizontalAlignment('center')
     .setBorder(true, true, true, true, true, true, '#000000', SpreadsheetApp.BorderStyle.SOLID);
-  shMin.getRange('A14').setFormula('=IFERROR(ARRAYFORMULA({SEQUENCE(ROWS(FILTER(' + SHEET_SUMMARY_LEADER + '!C3:C, ' + SHEET_SUMMARY_LEADER + '!B3:B=B7, ' + SHEET_SUMMARY_LEADER + '!E3:E>0))), UPPER(FILTER(' + SHEET_SUMMARY_LEADER + '!C3:C, ' + SHEET_SUMMARY_LEADER + '!B3:B=B7, ' + SHEET_SUMMARY_LEADER + '!E3:E>0)), FILTER(' + SHEET_SUMMARY_LEADER + '!E3:E, ' + SHEET_SUMMARY_LEADER + '!B3:B=B7, ' + SHEET_SUMMARY_LEADER + '!E3:E>0), FILTER(' + SHEET_SUMMARY_LEADER + '!P3:P, ' + SHEET_SUMMARY_LEADER + '!B3:B=B7, ' + SHEET_SUMMARY_LEADER + '!E3:E>0), FILTER(' + SHEET_SUMMARY_LEADER + '!Q3:Q, ' + SHEET_SUMMARY_LEADER + '!B3:B=B7, ' + SHEET_SUMMARY_LEADER + '!E3:E>0)}), "Chưa có dữ liệu khảo sát cho khoa này")');
+  shMin.getRange('A14').setFormula('=IFERROR(ARRAYFORMULA({SEQUENCE(ROWS(FILTER(' + SHEET_SUMMARY_LEADER + '!C3:C; ' + SHEET_SUMMARY_LEADER + '!B3:B=B7; ' + SHEET_SUMMARY_LEADER + '!E3:E>0))) \\ UPPER(FILTER(' + SHEET_SUMMARY_LEADER + '!C3:C; ' + SHEET_SUMMARY_LEADER + '!B3:B=B7; ' + SHEET_SUMMARY_LEADER + '!E3:E>0)) \\ FILTER(' + SHEET_SUMMARY_LEADER + '!E3:E; ' + SHEET_SUMMARY_LEADER + '!B3:B=B7; ' + SHEET_SUMMARY_LEADER + '!E3:E>0) \\ FILTER(' + SHEET_SUMMARY_LEADER + '!P3:P; ' + SHEET_SUMMARY_LEADER + '!B3:B=B7; ' + SHEET_SUMMARY_LEADER + '!E3:E>0) \\ FILTER(' + SHEET_SUMMARY_LEADER + '!Q3:Q; ' + SHEET_SUMMARY_LEADER + '!B3:B=B7; ' + SHEET_SUMMARY_LEADER + '!E3:E>0)}); "Chưa có dữ liệu khảo sát cho khoa này")');
   shMin.setColumnWidth(1, 55);
   shMin.setColumnWidth(2, 260);
   shMin.setColumnWidth(3, 95);
@@ -290,6 +291,47 @@ function doPost(e) {
     if (!shData) {
       setupSystem();
       shData = ss.getSheetByName(SHEET_DATA);
+    }
+
+    if (payload.action === 'setClosedLeaders') {
+      var shClosed = ss.getSheetByName(SHEET_CLOSED);
+      if (!shClosed) {
+        shClosed = ss.insertSheet(SHEET_CLOSED);
+        shClosed.getRange(1, 1, 1, 5).setValues([['Khoa/Phòng', 'Họ và tên Lãnh đạo', 'Chức vụ', 'Thời gian chốt', 'Ghi chú / Trạng thái']])
+          .setBackground('#0B192C').setFontColor('#FFFFFF').setFontWeight('bold').setHorizontalAlignment('center');
+        shClosed.setFrozenRows(1);
+      }
+      var list = Array.isArray(payload.leaders) ? payload.leaders : [];
+      var shouldClose = payload.closed !== false;
+      var cRows = shClosed.getDataRange().getValues();
+      var nowC = Utilities.formatDate(new Date(), 'GMT+7', 'dd/MM/yyyy HH:mm:ss');
+
+      list.forEach(function(item) {
+        var khoaC = String(item.khoa || '').trim();
+        var nameC = String(item.hoTenLanhDao || '').trim();
+        if (!khoaC || !nameC) return;
+        var foundRow = -1;
+        for (var ci = 1; ci < cRows.length; ci++) {
+          if (String(cRows[ci][0]).trim().toLowerCase() === khoaC.toLowerCase() &&
+              String(cRows[ci][1]).trim().toLowerCase() === nameC.toLowerCase()) {
+            foundRow = ci + 1;
+            break;
+          }
+        }
+        if (shouldClose) {
+          var rec = [khoaC, nameC, String(item.chucVu || '').trim(), nowC, String(item.ghiChu || 'Đã chốt biên bản bổ nhiệm').trim()];
+          if (foundRow > 0) {
+            shClosed.getRange(foundRow, 1, 1, 5).setValues([rec]);
+          } else {
+            shClosed.appendRow(rec);
+            cRows.push(rec);
+          }
+        } else if (foundRow > 0) {
+          shClosed.deleteRow(foundRow);
+          cRows.splice(foundRow - 1, 1);
+        }
+      });
+      return jsonResponse({ status: 'success', message: shouldClose ? 'Đã đóng khảo sát lãnh đạo đã chốt!' : 'Đã mở lại khảo sát!' });
     }
 
     if (payload.action === 'saveBgdReview') {
@@ -524,13 +566,30 @@ function doGet(e) {
       });
     });
 
+    var shClosedRead = ss.getSheetByName(SHEET_CLOSED);
+    var closedLeaders = [];
+    if (shClosedRead && shClosedRead.getLastRow() > 1) {
+      var clVals = shClosedRead.getDataRange().getValues();
+      for (var cli = 1; cli < clVals.length; cli++) {
+        if (!clVals[cli][0] || !clVals[cli][1]) continue;
+        closedLeaders.push({
+          khoa: String(clVals[cli][0]).trim(),
+          hoTenLanhDao: String(clVals[cli][1]).trim(),
+          chucVu: String(clVals[cli][2] || '').trim(),
+          closedAt: String(clVals[cli][3] || '').trim(),
+          ghiChu: String(clVals[cli][4] || '').trim()
+        });
+      }
+    }
+
     var resultObj = {
       status: 'success',
       updatedAt: Utilities.formatDate(new Date(), 'GMT+7', 'dd/MM/yyyy HH:mm:ss'),
       departments: departments,
       summaryByLeader: summaryByLeader,
       totalResponses: responses.length,
-      responses: responses
+      responses: responses,
+      closedLeaders: closedLeaders
     };
 
     if (isBgdMode) {
